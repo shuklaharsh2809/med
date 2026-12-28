@@ -17,7 +17,7 @@ export type Medicine = {
   endDate: string | null;
   stock: number;
   expiryDate: string;
-  createdAt: number;
+  scheduleFrom: number; // no dose is created before this moment; set to now on add and on edit
   archivedAt: number | null;
 };
 
@@ -38,4 +38,12 @@ export type Dose = {
   takenAt: number | null;
   stockDeducted: number;
   notConfirmedAt: number | null;
+};
+
+export type FamilyAlert = {
+  id: string;
+  doseId: string;
+  patientId: string;
+  createdAt: number;
+  resolvedAt: number | null;
 };

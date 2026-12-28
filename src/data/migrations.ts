@@ -41,6 +41,8 @@ export const migrations = [
   );
   CREATE TABLE settings (key TEXT PRIMARY KEY NOT NULL, value TEXT NOT NULL);
   `,
+  // Editing a medicine moves this forward, so new timings never create doses in the past.
+  `ALTER TABLE medicines RENAME COLUMN createdAt TO scheduleFrom;`,
 ];
 
 export async function migrate(database: Database, steps = migrations) {

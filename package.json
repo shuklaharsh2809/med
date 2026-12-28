@@ -13,7 +13,7 @@
     "typecheck": "tsc --noEmit",
     "lint": "expo lint -- --max-warnings 0",
     "lines": "node scripts/check-file-length.mjs",
-    "test": "jest",
+    "test": "TZ=Asia/Kolkata jest",
     "check": "npm run lines && npm run typecheck && npm run lint && npm test"
   },
   "jest": {

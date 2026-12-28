@@ -24,7 +24,7 @@ function sampleMedicines(today: string): Medicine[] {
     unit: 'tablet',
     startDate,
     endDate: null,
-    createdAt: toEpoch(startDate, '00:00'),
+    scheduleFrom: toEpoch(startDate, '00:00'),
     archivedAt: null,
   } as const;
   return [

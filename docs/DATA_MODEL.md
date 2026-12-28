@@ -31,7 +31,7 @@ type Medicine = {
   food: 'before' | 'after';
   startDate: string; endDate: string | null;
   stock: number; expiryDate: string;
-  createdAt: number;
+  scheduleFrom: number;        // no dose is created before this moment
   archivedAt: number | null;   // removal archives, so history survives
 };
 
@@ -75,8 +75,8 @@ Store file names relative to the document directory and join them when reading. 
 
 ## Creating dose rows
 - On reconcile (see REMINDER_FLOW.md), create missing rows from the last reconciled date through today + 7 days. The deterministic ID makes this safe to repeat.
-- Respect start and end dates (both inclusive), and never create a dose earlier than the medicine's `createdAt`. Seeded medicines use a `createdAt` 7 days in the past.
-- Editing or archiving a medicine deletes its future, unanswered rows and recreates them if needed. Past, taken and currently due rows never change.
+- Respect start and end dates (both inclusive), and never create a dose earlier than the medicine's `scheduleFrom`. Set it to now when a medicine is added or edited; otherwise adding an 08:00 timing at 15:00 would create a dose for this morning and wrongly alert family. Seeded medicines use 7 days ago.
+- Editing or archiving a medicine deletes its future, unanswered rows and recreates them if needed. Past, taken and currently due rows never change. Order inside one write: reconcile, delete the rows from `dosesToReplan`, save the medicine with `scheduleFrom = now`, then reconcile again.
 
 ## Stock maths
 

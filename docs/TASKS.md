@@ -3,11 +3,12 @@
 Work in order, one task at a time. A task is ticked only when its check passes. Add a short note under a task for anything skipped or not tested.
 
 ## Phase 0: Foundation
-- [ ] **0.1 Project setup.** Expo SDK 58 with TypeScript and Expo Router, strict mode, lint, Jest. 
+- [x] **0.1 Project setup.** Expo SDK 58 with TypeScript and Expo Router, strict mode, lint, Jest.
   *Done: project base, packages, lint, types, tests, file length check. JavaScript bundles build for both platforms.*
-  *Still to do: run `npm run android` and `npm run ios`, and confirm the app opens on both.*
+  *Tested 28 Dec 2026: native debug builds open on a Pixel 9 emulator and an iPhone 18 Pro simulator (iOS 27). Not tested on real phones.*
   *Check: app opens on an Android emulator and iPhone simulator; `npm run check` passes.*
 - [ ] **0.2 Theme, text and shared components.** Colours, text scaling, both languages, Button, Card, StatusBadge, Screen, Notice.
+  *Fix here: on Android the status bar icons are white on a light background, so they cannot be read.*
   *Check: components look right in both languages at the largest text size.*
 - [ ] **0.3 Database, repositories and sample data.**
   *Check: data remains after restarting; seeding twice makes no duplicates.*

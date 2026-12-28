@@ -29,6 +29,11 @@ export function createWriteQueue() {
   };
 }
 
+export async function updateRow(writer: Writer, table: string, id: string, changes: Record<string, SqlValue>) {
+  const columns = Object.keys(changes).map((column) => `${column} = ?`);
+  await writer.run(`UPDATE ${table} SET ${columns.join(', ')} WHERE id = ?`, [...Object.values(changes), id]);
+}
+
 export async function insertRow(writer: Writer, table: string, row: Record<string, SqlValue>) {
   const columns = Object.keys(row);
   const marks = columns.map(() => '?').join(', ');

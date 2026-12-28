@@ -4,7 +4,7 @@ import { planDoses } from './doses';
 import { getStatus, unconfirmedAt } from './status';
 import type { Dose, FamilyAlert, Medicine, Patient } from './types';
 
-const DAYS_AHEAD = 7;
+export const DAYS_AHEAD = 7;
 
 export type ReconcileInput = {
   medicines: Medicine[];

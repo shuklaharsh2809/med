@@ -61,6 +61,16 @@
 | `settings.noHindiVoice` | This phone has no Hindi voice installed. | इस फ़ोन में हिंदी आवाज़ मौजूद नहीं है। |
 | `error.open` | Your saved data could not be opened. Please close the app and open it again. | आपका सेव किया हुआ डेटा नहीं खुल पाया। कृपया ऐप बंद करके फिर से खोलें। |
 | `error.save` | This change could not be saved. Please try again. | यह बदलाव सेव नहीं हो पाया। कृपया फिर से कोशिश करें। |
+| `notification.title` | Time for your medicine | आपकी दवा का समय हो गया है |
+| `notification.repeatTitle` | Reminder again | फिर से याद दिला रहे हैं |
+| `notification.repeatBody` | Please confirm if you have taken {medicine}. | अगर आपने {medicine} ले ली है, तो कृपया पुष्टि करें। |
+| `notification.topUp` | Please open MedAlert to continue reminders. | रिमाइंडर जारी रखने के लिए कृपया MedAlert खोलें। |
+| `notification.channel` | Medicine reminders | दवा के रिमाइंडर |
+| `notification.off` | Reminders are off. MedAlert needs your permission to remind you. | रिमाइंडर बंद हैं। याद दिलाने के लिए MedAlert को आपकी अनुमति चाहिए। |
+| `notification.allow` | Allow reminders | रिमाइंडर की अनुमति दें |
+| `notification.late` | Reminders may come late. Please allow alarms for MedAlert. | रिमाइंडर देर से आ सकते हैं। कृपया MedAlert को अलार्म की अनुमति दें। |
+| `notification.allowAlarms` | Allow alarms | अलार्म की अनुमति दें |
+| `error.reminders` | Reminders could not be set. Please close the app and open it again. | रिमाइंडर सेट नहीं हो पाए। कृपया ऐप बंद करके फिर से खोलें। |
 | `plans.noPayment` | No payment is taken in this demo. | इस डेमो में कोई भुगतान नहीं लिया जाता। |
 
 ## Spoken reminders

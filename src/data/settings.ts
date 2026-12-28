@@ -31,6 +31,11 @@ export async function saveSettings(writer: Writer, changes: Partial<Settings>) {
   for (const [key, value] of Object.entries(changes)) await saveValue(writer, key, value);
 }
 
+export async function loadValue(reader: Reader, key: string): Promise<unknown> {
+  const row = await reader.first<{ value: string }>('SELECT value FROM settings WHERE key = ?', [key]);
+  return row ? JSON.parse(row.value) : null;
+}
+
 export function saveValue(writer: Writer, key: string, value: string | boolean) {
   return writer.run(
     'INSERT INTO settings (key, value) VALUES (?, ?) ON CONFLICT (key) DO UPDATE SET value = excluded.value',

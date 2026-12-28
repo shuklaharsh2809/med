@@ -1,0 +1,69 @@
+# Text in English and Hindi
+
+- All user-facing text lives in `src/i18n/en.ts` and `src/i18n/hi.ts`. No text written directly in components, including errors, accessibility labels, notifications and speech.
+- `hi.ts` must have exactly the same keys as `en.ts`, enforced by TypeScript.
+- Use simple spoken Hindi with आप. Keep familiar English words that people actually use, such as रिमाइंडर and रिफ़िल.
+- User-entered text (medicine name, dose text) is shown as typed, never translated.
+- Changing language updates the screen immediately and reschedules pending notifications in the new language.
+- **Locked** text may not be reworded without the project owner's approval.
+- The Hindi here is a draft. A fluent Hindi speaker must check it before release, the locked text first.
+
+## Locked safety text
+
+| Key | English | Hindi |
+|---|---|---|
+| `safety.note` | MedAlert is a reminder tool. It does not replace a doctor and is not an emergency service. | MedAlert सिर्फ़ याद दिलाने का साधन है। यह डॉक्टर की जगह नहीं लेता और आपातकालीन सेवा नहीं है। |
+| `safety.missedDose` | Please follow your doctor's or pharmacist's advice. | कृपया अपने डॉक्टर या फार्मासिस्ट की सलाह मानें। |
+| `safety.refill` | Refills are supplied by licensed pharmacies against a valid prescription. | दवाइयाँ लाइसेंस प्राप्त फार्मेसी द्वारा, मान्य पर्चे पर ही दी जाती हैं। |
+| `family.alert` | Dose not confirmed, please check | खुराक की पुष्टि नहीं हुई, कृपया पता करें |
+| `safety.expired` | Expiry date has passed. Please speak to your pharmacist. | एक्सपायरी तारीख़ निकल चुकी है। कृपया अपने फार्मासिस्ट से बात करें। |
+
+## Main text
+
+| Key | English | Hindi |
+|---|---|---|
+| `app.tagline` | Never Miss a Dose, Never Miss a Moment of Care. | न कोई खुराक छूटे, न देखभाल का कोई पल। |
+| `role.patient` | Patient | मरीज़ |
+| `role.family` | Family member | परिवार का सदस्य |
+| `tab.today` | Today | आज |
+| `tab.medicines` | Medicines | दवाइयाँ |
+| `tab.family` | Family | परिवार |
+| `tab.refill` | Refill | रिफ़िल |
+| `tab.more` | More | और |
+| `status.upcoming` | Upcoming | आने वाली |
+| `status.due` | Due now | अभी लेनी है |
+| `status.taken` | Taken | ले ली |
+| `status.notConfirmed` | Not confirmed | पुष्टि नहीं हुई |
+| `dose.markTaken` | Mark as taken | दवा ले ली |
+| `dose.later` | Remind me later | बाद में याद दिलाएँ |
+| `dose.takenLate` | I have taken it | मैंने दवा ले ली है |
+| `dose.undo` | Undo | वापस करें |
+| `dose.confirmedLater` | Confirmed later at {time} | बाद में {time} पर पुष्टि हुई |
+| `food.before` | Before food | खाने से पहले |
+| `food.after` | After food | खाने के बाद |
+| `medicine.add` | Add medicine | दवा जोड़ें |
+| `medicine.doseText` | Dose as written by the doctor | खुराक, जैसी डॉक्टर ने लिखी है |
+| `stock.left` | {count} left | {count} बची हैं |
+| `stock.low` | Low stock: about {days} days left | दवा कम है: लगभग {days} दिन की बची है |
+| `stock.expiring` | Expires in {days} days | {days} दिन में एक्सपायर होगी |
+| `refill.request` | Request refill | रिफ़िल मँगाएँ |
+| `refill.sent` | Request sent (demo) | अनुरोध भेजा गया (डेमो) |
+| `refill.updateStock` | Update stock | स्टॉक अपडेट करें |
+| `family.sharingOff` | The patient has turned off sharing. | मरीज़ ने जानकारी साझा करना बंद किया है। |
+| `demo.trigger` | Trigger reminder now | अभी रिमाइंडर चलाएँ |
+| `settings.delete` | Delete my data | मेरा डेटा मिटाएँ |
+| `settings.noHindiVoice` | This phone has no Hindi voice installed. | इस फ़ोन में हिंदी आवाज़ मौजूद नहीं है। |
+| `plans.noPayment` | No payment is taken in this demo. | इस डेमो में कोई भुगतान नहीं लिया जाता। |
+
+## Spoken reminders
+
+| Key | English | Hindi |
+|---|---|---|
+| `speech.first` | It is time for your medicine. {medicine}, {dose}, {food}. | आपकी दवा का समय हो गया है। {medicine}, {dose}, {food}। |
+| `speech.repeat` | Reminder again. Please confirm if you have taken {medicine}. | फिर से याद दिला रहे हैं। अगर आपने {medicine} ले ली है, तो कृपया पुष्टि करें। |
+
+The repeat asks for confirmation. It must never sound like an instruction to take the dose again.
+
+## Words not to use
+
+"missed" or "forgot" about a dose, "छूट गई" or "भूल गए" about a dose, "take it now", "double dose", "skip". The tagline is the only exception.

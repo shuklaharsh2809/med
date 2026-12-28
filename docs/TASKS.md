@@ -1,0 +1,59 @@
+# Build tasks
+
+Work in order, one task at a time. A task is ticked only when its check passes. Add a short note under a task for anything skipped or not tested.
+
+## Phase 0: Foundation
+- [ ] **0.1 Project setup.** Expo SDK 58 with TypeScript and Expo Router, strict mode, lint, Jest. This folder already has files, so create the app in a temporary folder and move it in without overwriting `CLAUDE.md` or `docs/`.
+  *Check: app opens on an Android emulator and iPhone simulator; `npm run check` passes.*
+- [ ] **0.2 Theme, text and shared components.** Colours, text scaling, both languages, Button, Card, StatusBadge, Screen, Notice.
+  *Check: components look right in both languages at the largest text size.*
+- [ ] **0.3 Database, repositories and sample data.**
+  *Check: data remains after restarting; seeding twice makes no duplicates.*
+
+## Phase 1: Reminder engine
+- [ ] **1.1 Pure engine.** Status, dose creation, stock maths, snooze, undo, alerts.
+  *Check: every test listed in REMINDER_FLOW.md passes, except the pending-notification one.*
+- [ ] **1.2 Notifications.** Permissions, channel, sound, scheduling, tap handling, notification limit.
+  *Check: with the app closed, a reminder and its repeat arrive on both platforms; confirming cancels the repeat.*
+- [ ] **1.3 Voice and in-app reminder.** Full-screen reminder, sound, speech, queue.
+  *Check: Hindi and English both speak; sound plays only once.*
+
+## Phase 2: Four main screens
+- [ ] **2.1 Tabs, roles and Today**, including demo mode.
+- [ ] **2.2 Medicines and Add/Edit medicine.**
+- [ ] **2.3 Family Care**, including the permission guard.
+- [ ] **2.4 Refill**, including Update stock.
+- [ ] **2.5 Check the main flow** (below) before going further. Fix everything found.
+
+## Phase 3: Remaining screens
+- [ ] **3.1 Welcome** and permission explanation.
+- [ ] **3.2 Settings**, including delete my data.
+- [ ] **3.3 Prescriptions.**
+- [ ] **3.4 History** and weekly chart.
+- [ ] **3.5 Plans** and the More screen.
+
+## Phase 4: Finish
+- [ ] **4.1 Accessibility pass:** largest text, screen reader, contrast, touch sizes, both languages.
+- [ ] **4.2 Safety pass:** compare every screen, notification and spoken line with the safety rules and the words not to use.
+- [ ] **4.3 Full flow on both platforms**, on real phones where available.
+- [ ] **4.4 README** with setup steps, and an installable Android APK. Decide how to share the iPhone version with the project owner.
+
+## Main flow test
+
+Run in English, then Hindi.
+
+1. Add a medicine with a timing a few minutes ahead. It appears on Today as Upcoming.
+2. Close the app. The real notification arrives on time, and tapping it opens the reminder.
+3. Confirm it. Status becomes Taken and stock falls by exactly one dose.
+4. Turn on demo mode and trigger a reminder. Full-screen alert, sound and speech appear.
+5. Ignore it. It repeats at 10 seconds, and becomes Not confirmed at 20 seconds.
+6. Switch to Family. "Dose not confirmed, please check" is shown.
+7. Switch back and confirm the dose. Stock falls once, and the family alert closes.
+8. Turn family permission off and repeat steps 4–5. No family alert appears, and the Family role shows only the sharing message.
+9. Request a refill for Medicine C. The request shows as sent, and stock is unchanged. Update stock, and the low-stock warning clears.
+10. Restart the app. Everything is still there.
+11. Delete my data. Nothing remains, and no old notification arrives.
+
+## Before release
+- [ ] A fluent Hindi speaker has checked the text.
+- [ ] Hindi speech tested on at least one real Android phone and one real iPhone.

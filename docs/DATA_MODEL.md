@@ -38,7 +38,8 @@ type Medicine = {
 type Dose = {
   id: string;                  // `${medicineId}_${date}_${time}`, or `demo_${uuid}`
   medicineId: string; patientId: string;
-  medicineName: string; doseText: string; qtyPerDose: number;  // copied at creation
+  medicineName: string; doseText: string; qtyPerDose: number;
+  food: 'before' | 'after';    // these four are copied at creation
   date: string; time: string; scheduledAt: number;
   source: 'schedule' | 'demo' | 'seed';
   waitMs: number;              // 600_000 normally, 10_000 for demo doses

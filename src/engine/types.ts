@@ -25,8 +25,10 @@ export type Dose = {
   id: string;
   medicineId: string;
   patientId: string;
+  // Copied from the medicine, so editing it later never changes past doses.
   medicineName: string;
   doseText: string;
+  food: 'before' | 'after';
   qtyPerDose: number;
   date: string;
   time: string;

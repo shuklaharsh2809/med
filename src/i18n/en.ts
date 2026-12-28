@@ -54,6 +54,7 @@ export const en = {
   'notification.late': 'Reminders may come late. Please allow alarms for MedAlert.',
   'notification.allowAlarms': 'Allow alarms',
   'error.reminders': 'Reminders could not be set. Please close the app and open it again.',
+  'reminder.more': 'More medicines due now: {count}',
   'plans.noPayment': 'No payment is taken in this demo.',
   'speech.first': 'It is time for your medicine. {medicine}, {dose}, {food}.',
   'speech.repeat': 'Reminder again. Please confirm if you have taken {medicine}.',

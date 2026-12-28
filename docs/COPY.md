@@ -71,6 +71,7 @@
 | `notification.late` | Reminders may come late. Please allow alarms for MedAlert. | रिमाइंडर देर से आ सकते हैं। कृपया MedAlert को अलार्म की अनुमति दें। |
 | `notification.allowAlarms` | Allow alarms | अलार्म की अनुमति दें |
 | `error.reminders` | Reminders could not be set. Please close the app and open it again. | रिमाइंडर सेट नहीं हो पाए। कृपया ऐप बंद करके फिर से खोलें। |
+| `reminder.more` | More medicines due now: {count} | अभी लेने वाली और दवाइयाँ: {count} |
 | `plans.noPayment` | No payment is taken in this demo. | इस डेमो में कोई भुगतान नहीं लिया जाता। |
 
 ## Spoken reminders

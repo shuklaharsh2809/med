@@ -24,7 +24,9 @@ Work in order, one task at a time. A task is ticked only when its check passes. 
   *Includes: saving confirm, undo and snooze in one write each, and storing the last reconciled date.*
   *Tested 28 Dec 2026 on the emulator and simulator with the app killed: reminder and repeat arrive on time, and "Mark as taken" on the notification confirms, reduces stock and cancels the repeat. Short test doses were used. Not tested: real phones, phone restart, battery saver, "Remind me later" on the notification.*
   *Check: with the app closed, a reminder and its repeat arrive on both platforms; confirming cancels the repeat.*
-- [ ] **1.3 Voice and in-app reminder.** Full-screen reminder, sound, speech, queue.
+- [x] **1.3 Voice and in-app reminder.** Full-screen reminder, sound, speech, queue.
+  *Tested 28 Dec 2026 on the emulator and simulator: full-screen reminder, repeat, two medicines due together, and Hindi and English voices chosen correctly. Sound and speech were checked through logs, not by ear. "Remind me later" was tested on iPhone only.*
+  *Not tested: a phone without a Hindi voice, screen readers, real phones.*
   *Check: Hindi and English both speak; sound plays only once.*
 
 ## Phase 2: Four main screens

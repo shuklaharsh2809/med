@@ -13,6 +13,7 @@ export function createScheduledDose(medicine: Medicine, date: string, time: stri
     patientId: medicine.patientId,
     medicineName: medicine.name,
     doseText: medicine.doseText,
+    food: medicine.food,
     qtyPerDose: medicine.qtyPerDose,
     date,
     time,

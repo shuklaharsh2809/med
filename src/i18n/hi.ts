@@ -56,6 +56,7 @@ export const hi: Record<TextKey, string> = {
   'notification.late': 'रिमाइंडर देर से आ सकते हैं। कृपया MedAlert को अलार्म की अनुमति दें।',
   'notification.allowAlarms': 'अलार्म की अनुमति दें',
   'error.reminders': 'रिमाइंडर सेट नहीं हो पाए। कृपया ऐप बंद करके फिर से खोलें।',
+  'reminder.more': 'अभी लेने वाली और दवाइयाँ: {count}',
   'plans.noPayment': 'इस डेमो में कोई भुगतान नहीं लिया जाता।',
   'speech.first': 'आपकी दवा का समय हो गया है। {medicine}, {dose}, {food}।',
   'speech.repeat': 'फिर से याद दिला रहे हैं। अगर आपने {medicine} ले ली है, तो कृपया पुष्टि करें।',

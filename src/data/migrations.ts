@@ -43,6 +43,11 @@ export const migrations = [
   `,
   // Editing a medicine moves this forward, so new timings never create doses in the past.
   `ALTER TABLE medicines RENAME COLUMN createdAt TO scheduleFrom;`,
+  // Reminders show the food instruction, so doses keep their own copy.
+  `
+  ALTER TABLE doses ADD COLUMN food TEXT NOT NULL DEFAULT 'after';
+  UPDATE doses SET food = (SELECT food FROM medicines WHERE medicines.id = doses.medicineId);
+  `,
 ];
 
 export async function migrate(database: Database, steps = migrations) {

@@ -35,7 +35,7 @@
         }
       ],
       "expo-font",
-      "expo-status-bar",
+      ["expo-status-bar", { "style": "dark" }],
       "expo-sqlite",
       "expo-audio"
     ],

@@ -33,6 +33,7 @@ Aim for at least 4.5 for text and 3 for large text and icons. Light theme only i
 ## Text
 - Minimum 18 anywhere, including tab labels, captions and chart labels. Body 20, headings 26+, dose time 32+.
 - Text size setting multiplies all sizes: Normal 1.0, Large 1.2, Extra large 1.4. Also respect the phone's own font size setting.
+- Always use `AppText` and `Icon`. They handle the phone's font size setting, which works differently on Android and iPhone. Do not set `lineHeight` in screens.
 - Layouts must wrap and scroll at the largest size. Never cut off a medicine name or dose.
 - Allow extra line height (about 1.5) for Hindi, and check that marks above and below letters are not clipped.
 

@@ -11,6 +11,16 @@ module.exports = defineConfig([
     rules: { '@typescript-eslint/no-explicit-any': 'error' },
   },
   {
+    files: ['src/app/**/*.tsx', 'src/components/**/*.tsx'],
+    rules: {
+      'react/jsx-no-literals': 'error',
+      'no-restricted-syntax': [
+        'error',
+        { selector: 'Literal[value=/^#[0-9a-fA-F]{3,8}$/]', message: 'Use a colour from src/theme/colors.ts.' },
+      ],
+    },
+  },
+  {
     // The reminder engine stays pure so every timing rule can be tested.
     files: ['src/engine/**/*.ts'],
     rules: {

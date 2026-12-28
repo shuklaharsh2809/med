@@ -27,7 +27,7 @@ If two documents disagree, the safety rules win, then REMINDER_FLOW, then DATA_M
 ## Stack
 - Node 22.13+ (22.x) or 24.3+ (24.x); Node 20 is not supported by this SDK
 - Expo SDK 58, React Native, TypeScript (strict), Expo Router
-- `expo-sqlite`, `expo-notifications`, `expo-speech`, `expo-audio`, `expo-image-picker`, `expo-file-system`
+- `expo-sqlite`, `expo-notifications`, `expo-speech`, `expo-audio`, `expo-image-picker`, `expo-file-system`, `expo-symbols` (icons)
 - Jest and React Native Testing Library
 - Install Expo and React Native packages with `npx expo install`, never plain `npm install`.
 - Expo APIs change between versions. Read the page for this SDK at `https://docs.expo.dev/versions/v58.0.0/` before using one, rather than relying on memory.
@@ -71,6 +71,7 @@ npx expo-doctor           Check packages and config; run after adding a package
 Automatic checks, which must not be weakened or bypassed:
 - A hook in `.claude/settings.json` reports any file over 300 lines right after you edit it.
 - `npm run lines` checks every file, including ones changed from the shell.
+- Lint blocks colour codes and untranslated JSX text in `src/app/` and `src/components/`.
 - Lint blocks `any`, and blocks React, Expo, storage or clock access inside `src/engine/`.
 
 `ios/` and `android/` are generated and ignored by git. Never edit them; change `app.json` instead.

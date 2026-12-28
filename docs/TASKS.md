@@ -7,10 +7,11 @@ Work in order, one task at a time. A task is ticked only when its check passes. 
   *Done: project base, packages, lint, types, tests, file length check. JavaScript bundles build for both platforms.*
   *Tested 28 Dec 2026: native debug builds open on a Pixel 9 emulator and an iPhone 18 Pro simulator (iOS 27). Not tested on real phones.*
   *Check: app opens on an Android emulator and iPhone simulator; `npm run check` passes.*
-- [ ] **0.2 Theme, text and shared components.** Colours, text scaling, both languages, Button, Card, StatusBadge, Screen, Notice.
-  *Fix here: on Android the status bar icons are white on a light background, so they cannot be read.*
+- [x] **0.2 Theme, text and shared components.** Colours, text scaling, both languages, Button, Card, StatusBadge, Screen, Notice.
+  *Tested 28 Dec 2026 on the emulator and simulator: Hindi and English at the largest text size. Hindi was also checked with a very large phone font (Android 2.0x, iPhone accessibility-large). Screen readers and real phones not tested. Android status bar icons are now dark. Language and text size are not saved yet; task 0.3 adds that.*
+  *`src/app/index.tsx` is a temporary component preview until task 2.1.*
   *Check: components look right in both languages at the largest text size.*
-- [ ] **0.3 Database, repositories and sample data.**
+- [ ] **0.3 Database, repositories and sample data.** Also save the language and text size settings.
   *Check: data remains after restarting; seeding twice makes no duplicates.*
 
 ## Phase 1: Reminder engine

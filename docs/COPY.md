@@ -1,7 +1,7 @@
 # Text in English and Hindi
 
 - All user-facing text lives in `src/i18n/en.ts` and `src/i18n/hi.ts`. No text written directly in components, including errors, accessibility labels, notifications and speech.
-- `hi.ts` must have exactly the same keys as `en.ts`, enforced by TypeScript.
+- `hi.ts` must have exactly the same keys as `en.ts`, enforced by TypeScript. A test checks that the tables below match the code, so change both together.
 - Use simple spoken Hindi with आप. Keep familiar English words that people actually use, such as रिमाइंडर and रिफ़िल.
 - User-entered text (medicine name, dose text) is shown as typed, never translated.
 - Changing language updates the screen immediately and reschedules pending notifications in the new language.
@@ -22,6 +22,12 @@
 
 | Key | English | Hindi |
 |---|---|---|
+| `app.name` | MedAlert | MedAlert |
+| `language.hi` | हिन्दी | हिन्दी |
+| `language.en` | English | English |
+| `textSize.normal` | Normal text | सामान्य अक्षर |
+| `textSize.large` | Large text | बड़े अक्षर |
+| `textSize.xlarge` | Extra large text | सबसे बड़े अक्षर |
 | `app.tagline` | Never Miss a Dose, Never Miss a Moment of Care. | न कोई खुराक छूटे, न देखभाल का कोई पल। |
 | `role.patient` | Patient | मरीज़ |
 | `role.family` | Family member | परिवार का सदस्य |

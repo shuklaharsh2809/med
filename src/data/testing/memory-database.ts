@@ -1,7 +1,7 @@
 /// <reference types="node" />
 import { DatabaseSync } from 'node:sqlite';
 
-import { createWriteQueue, type Database, type SqlValue, type Writer } from '../database';
+import { createDatabase, type Database, type SqlValue, type Writer } from '../database';
 
 /** Real SQLite for tests. Pass a file path to test closing and reopening. */
 export function openTestDatabase(path = ':memory:'): Database & { close: () => void } {
@@ -16,23 +16,6 @@ export function openTestDatabase(path = ':memory:'): Database & { close: () => v
     },
     exec: async (script) => sqlite.exec(script),
   };
-  const enqueue = createWriteQueue();
 
-  return {
-    all: writer.all,
-    first: writer.first,
-    write: (task) =>
-      enqueue(async () => {
-        sqlite.exec('BEGIN');
-        try {
-          const result = await task(writer);
-          sqlite.exec('COMMIT');
-          return result;
-        } catch (error) {
-          sqlite.exec('ROLLBACK');
-          throw error;
-        }
-      }),
-    close: () => sqlite.close(),
-  };
+  return { ...createDatabase(writer), close: () => sqlite.close() };
 }

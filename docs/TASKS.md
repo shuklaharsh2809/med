@@ -20,8 +20,9 @@ Work in order, one task at a time. A task is ticked only when its check passes. 
 - [x] **1.1 Pure engine.** Status, dose creation, stock maths, snooze, undo, alerts.
   *Tested 28 Dec 2026 with automated tests. The migration to `scheduleFrom` ran on the emulator and simulator with data kept. No screen uses the engine yet.*
   *Check: every test listed in REMINDER_FLOW.md passes, except the pending-notification one.*
-- [ ] **1.2 Reconcile and notifications.** `reconcile()` with saved data, permissions, channel, sound, scheduling, tap handling, notification limit.
+- [x] **1.2 Reconcile and notifications.** `reconcile()` with saved data, permissions, channel, sound, scheduling, tap handling, notification limit.
   *Includes: saving confirm, undo and snooze in one write each, and storing the last reconciled date.*
+  *Tested 28 Dec 2026 on the emulator and simulator with the app killed: reminder and repeat arrive on time, and "Mark as taken" on the notification confirms, reduces stock and cancels the repeat. Short test doses were used. Not tested: real phones, phone restart, battery saver, "Remind me later" on the notification.*
   *Check: with the app closed, a reminder and its repeat arrive on both platforms; confirming cancels the repeat.*
 - [ ] **1.3 Voice and in-app reminder.** Full-screen reminder, sound, speech, queue.
   *Check: Hindi and English both speak; sound plays only once.*

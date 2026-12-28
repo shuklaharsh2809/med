@@ -29,6 +29,28 @@ export function createWriteQueue() {
   };
 }
 
+/** Builds the database from plain SQLite calls. The phone and the tests share this. */
+export function createDatabase(writer: Writer): Database {
+  const enqueue = createWriteQueue();
+  return {
+    all: writer.all,
+    first: writer.first,
+    write: (task) =>
+      enqueue(async () => {
+        // IMMEDIATE waits for any other connection to finish instead of failing halfway.
+        await writer.exec('BEGIN IMMEDIATE');
+        try {
+          const result = await task(writer);
+          await writer.exec('COMMIT');
+          return result;
+        } catch (error) {
+          await writer.exec('ROLLBACK');
+          throw error;
+        }
+      }),
+  };
+}
+
 export async function updateRow(writer: Writer, table: string, id: string, changes: Record<string, SqlValue>) {
   const columns = Object.keys(changes).map((column) => `${column} = ?`);
   await writer.run(`UPDATE ${table} SET ${columns.join(', ')} WHERE id = ?`, [...Object.values(changes), id]);

@@ -17,6 +17,7 @@
     },
     "android": {
       "package": "com.medalert.demo",
+      "allowBackup": false,
       "adaptiveIcon": {
         "backgroundColor": "#E8F3F1",
         "foregroundImage": "./assets/images/android-icon-foreground.png",

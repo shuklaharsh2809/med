@@ -44,6 +44,8 @@ export const hi: Record<TextKey, string> = {
   'demo.trigger': 'अभी रिमाइंडर चलाएँ',
   'settings.delete': 'मेरा डेटा मिटाएँ',
   'settings.noHindiVoice': 'इस फ़ोन में हिंदी आवाज़ मौजूद नहीं है।',
+  'error.open': 'आपका सेव किया हुआ डेटा नहीं खुल पाया। कृपया ऐप बंद करके फिर से खोलें।',
+  'error.save': 'यह बदलाव सेव नहीं हो पाया। कृपया फिर से कोशिश करें।',
   'plans.noPayment': 'इस डेमो में कोई भुगतान नहीं लिया जाता।',
   'speech.first': 'आपकी दवा का समय हो गया है। {medicine}, {dose}, {food}।',
   'speech.repeat': 'फिर से याद दिला रहे हैं। अगर आपने {medicine} ले ली है, तो कृपया पुष्टि करें।',

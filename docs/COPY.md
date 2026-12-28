@@ -59,6 +59,8 @@
 | `demo.trigger` | Trigger reminder now | अभी रिमाइंडर चलाएँ |
 | `settings.delete` | Delete my data | मेरा डेटा मिटाएँ |
 | `settings.noHindiVoice` | This phone has no Hindi voice installed. | इस फ़ोन में हिंदी आवाज़ मौजूद नहीं है। |
+| `error.open` | Your saved data could not be opened. Please close the app and open it again. | आपका सेव किया हुआ डेटा नहीं खुल पाया। कृपया ऐप बंद करके फिर से खोलें। |
+| `error.save` | This change could not be saved. Please try again. | यह बदलाव सेव नहीं हो पाया। कृपया फिर से कोशिश करें। |
 | `plans.noPayment` | No payment is taken in this demo. | इस डेमो में कोई भुगतान नहीं लिया जाता। |
 
 ## Spoken reminders

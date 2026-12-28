@@ -1,10 +1,14 @@
+import { useEffect, useState } from 'react';
+
 import { AppText } from '@/components/AppText';
 import { Button } from '@/components/Button';
 import { Card, type CardTone } from '@/components/Card';
 import { Notice } from '@/components/Notice';
 import { Screen } from '@/components/Screen';
 import { StatusBadge } from '@/components/StatusBadge';
-import type { DoseStatus } from '@/engine/types';
+import { listMedicines } from '@/data/medicines';
+import { useDatabase } from '@/data/StorageProvider';
+import type { DoseStatus, Medicine } from '@/engine/types';
 import { useLanguage } from '@/i18n/language';
 import type { Language } from '@/i18n/translate';
 import type { TextSize } from '@/theme/sizes';
@@ -25,6 +29,13 @@ const doNothing = () => {};
 export default function ComponentPreview() {
   const { t, language, setLanguage } = useLanguage();
   const { textSize, setTextSize } = useTextSize();
+  const database = useDatabase();
+  const [medicines, setMedicines] = useState<Medicine[]>([]);
+
+  useEffect(() => {
+    listMedicines(database).then(setMedicines, console.error);
+  }, [database]);
+
   return (
     <Screen title={t('app.name')}>
       {languages.map((item) => (
@@ -46,6 +57,13 @@ export default function ComponentPreview() {
           selected={item === textSize}
           onPress={() => setTextSize(item)}
         />
+      ))}
+      {medicines.map(({ id, name, doseText, stock }) => (
+        <Card key={id}>
+          <AppText variant="heading">{name}</AppText>
+          <AppText>{doseText}</AppText>
+          <AppText>{t('stock.left', { count: stock })}</AppText>
+        </Card>
       ))}
       {samples.map(({ status, tone, time, medicine }) => (
         <Card key={status} tone={tone}>

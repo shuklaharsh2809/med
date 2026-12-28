@@ -11,13 +11,15 @@ Work in order, one task at a time. A task is ticked only when its check passes. 
   *Tested 28 Dec 2026 on the emulator and simulator: Hindi and English at the largest text size. Hindi was also checked with a very large phone font (Android 2.0x, iPhone accessibility-large). Screen readers and real phones not tested. Android status bar icons are now dark. Language and text size are not saved yet; task 0.3 adds that.*
   *`src/app/index.tsx` is a temporary component preview until task 2.1.*
   *Check: components look right in both languages at the largest text size.*
-- [ ] **0.3 Database, repositories and sample data.** Also save the language and text size settings.
+- [x] **0.3 Database, repositories and sample data.** Also save the language and text size settings.
+  *Tested 28 Dec 2026 on the emulator and simulator: sample data, language and text size remain after restarting, with no duplicates. The "could not open" and "could not save" messages were not triggered on a device.*
+  *All tables exist. Repositories for alerts, refills and prescriptions are left to the tasks that need them. Today's rows are seeded; reconcile (1.2) creates the following days.*
   *Check: data remains after restarting; seeding twice makes no duplicates.*
 
 ## Phase 1: Reminder engine
 - [ ] **1.1 Pure engine.** Status, dose creation, stock maths, snooze, undo, alerts.
   *Check: every test listed in REMINDER_FLOW.md passes, except the pending-notification one.*
-- [ ] **1.2 Notifications.** Permissions, channel, sound, scheduling, tap handling, notification limit.
+- [ ] **1.2 Reconcile and notifications.** `reconcile()` with saved data, permissions, channel, sound, scheduling, tap handling, notification limit.
   *Check: with the app closed, a reminder and its repeat arrive on both platforms; confirming cancels the repeat.*
 - [ ] **1.3 Voice and in-app reminder.** Full-screen reminder, sound, speech, queue.
   *Check: Hindi and English both speak; sound plays only once.*

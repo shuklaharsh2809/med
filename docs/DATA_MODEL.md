@@ -8,8 +8,13 @@ Screens never touch SQLite. They use the repositories in `src/data/`, so a serve
 - Calendar dates: local `YYYY-MM-DD`. Clock times: `HH:mm`. Instants: epoch milliseconds.
 - Never build a local date with `toISOString()`; it converts to UTC and gives the wrong day in India.
 - Version the schema with migrations from the first commit.
+- Change data only inside `database.write(...)`. It is one transaction, and writes run one at a time. Repository functions that change data take the `Writer` it provides. Never call `write` inside `write`.
+- Test against real SQLite with `openTestDatabase()` from `src/data/testing/`.
+- Android backup is off (`allowBackup: false`), so health data is not copied to the user's Google account.
 
 ## Tables
+
+Domain types live in `src/engine/types.ts`, and settings in `src/data/settings.ts`.
 
 ```ts
 type Patient = { id: string; name: string; age: number; city: string; familyPermission: boolean };
@@ -63,6 +68,8 @@ type Settings = {
   textSize: 'normal' | 'large' | 'xlarge'; demoMode: boolean;
 };
 ```
+
+The settings table also holds `firstLaunchDone`. Sample data loads by itself only while this is absent, so "Delete my data" must keep it.
 
 Store file names relative to the document directory and join them when reading. The absolute path can change after an iPhone app update.
 

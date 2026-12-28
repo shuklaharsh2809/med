@@ -42,6 +42,8 @@ export const en = {
   'demo.trigger': 'Trigger reminder now',
   'settings.delete': 'Delete my data',
   'settings.noHindiVoice': 'This phone has no Hindi voice installed.',
+  'error.open': 'Your saved data could not be opened. Please close the app and open it again.',
+  'error.save': 'This change could not be saved. Please try again.',
   'plans.noPayment': 'No payment is taken in this demo.',
   'speech.first': 'It is time for your medicine. {medicine}, {dose}, {food}.',
   'speech.repeat': 'Reminder again. Please confirm if you have taken {medicine}.',

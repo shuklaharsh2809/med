@@ -35,14 +35,17 @@ If two documents disagree, the safety rules win, then REMINDER_FLOW, then DATA_M
 
 ## Structure
 ```
-app/              Expo Router screens; thin, no business logic
+src/app/          Expo Router screens only; thin, no business logic, no tests
 src/engine/       Pure reminder and stock logic; no React, Expo or Date.now()
 src/data/         SQLite, migrations, repositories, sample data
 src/services/     Notifications, speech, sound, photos
 src/components/   Shared UI
 src/i18n/         en.ts, hi.ts
 src/theme/        Colours, sizes
+src/__tests__/    Tests for screens and components
+scripts/          Project checks
 ```
+Put engine and data tests beside the code they test. Import with `@/`, for example `@/engine/status`.
 
 ## Code rules
 - Pass `now` into engine functions. Do not read the clock inside them.
@@ -55,13 +58,24 @@ src/theme/        Colours, sizes
 - Keep it simple: build what the current task needs, and nothing for later.
 
 ## Commands
-Set these up in task 0.1 and keep them working:
+Use the Node version in `.nvmrc`. If `node -v` is older, run `source ~/.nvm/nvm.sh && nvm use` in the same command.
 ```
-npx expo start            Start the app
-npm run check             Type check, lint and tests
-npx expo run:android      Development build on Android
-npx expo run:ios          Development build on iPhone
+npm install               First-time setup
+npm run check             File length, types, lint and tests
+npm run android           Build and open on Android
+npm run ios               Build and open on iPhone simulator
+npm start                 Start the dev server only
+npx expo-doctor           Check packages and config; run after adding a package
 ```
+
+Automatic checks, which must not be weakened or bypassed:
+- A hook in `.claude/settings.json` reports any file over 300 lines right after you edit it.
+- `npm run lines` checks every file, including ones changed from the shell.
+- Lint blocks `any`, and blocks React, Expo, storage or clock access inside `src/engine/`.
+
+`ios/` and `android/` are generated and ignored by git. Never edit them; change `app.json` instead.
+Keep ESLint on version 9 and `react-dom` on the same version as `react`; other versions break the install.
+
 Use development builds to test notifications. Expo Go does not include this app's custom sound or permission settings.
 
 ## How to work

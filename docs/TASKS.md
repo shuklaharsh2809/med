@@ -3,7 +3,9 @@
 Work in order, one task at a time. A task is ticked only when its check passes. Add a short note under a task for anything skipped or not tested.
 
 ## Phase 0: Foundation
-- [ ] **0.1 Project setup.** Expo SDK 58 with TypeScript and Expo Router, strict mode, lint, Jest. This folder already has files, so create the app in a temporary folder and move it in without overwriting `CLAUDE.md` or `docs/`.
+- [ ] **0.1 Project setup.** Expo SDK 58 with TypeScript and Expo Router, strict mode, lint, Jest. 
+  *Done: project base, packages, lint, types, tests, file length check. JavaScript bundles build for both platforms.*
+  *Still to do: run `npm run android` and `npm run ios`, and confirm the app opens on both.*
   *Check: app opens on an Android emulator and iPhone simulator; `npm run check` passes.*
 - [ ] **0.2 Theme, text and shared components.** Colours, text scaling, both languages, Button, Card, StatusBadge, Screen, Notice.
   *Check: components look right in both languages at the largest text size.*

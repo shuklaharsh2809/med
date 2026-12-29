@@ -48,7 +48,9 @@ Work in order, one task at a time. A task is ticked only when its check passes. 
   *Also here: if a medicine was already taken today, changed times start tomorrow (checked by automated tests; only the note was seen on the emulator).*
   *Alerts from today and yesterday are shown; older ones wait for History (3.4). Not tested: real phones, screen readers.*
   *Test with the emulator's `-no-audio` option, so reminders do not speak through the computer.*
-- [ ] **2.4 Refill**, including Update stock.
+- [x] **2.4 Refill**, including Update stock.
+  *Tested 29 Dec 2026. Emulator (English, and Hindi at largest text) and simulator (English, normal text): a request leaves the stock unchanged; Update stock adds the amount, closes the request, and is still there after a restart. On the emulator only: the low-stock warning clears, an empty amount shows a message, and the sharing-off message hides the medicines from the family.*
+  *Sharing was turned off in the saved test data, because its switch comes with Settings (3.2). Not tested: real phones, screen readers.*
 - [ ] **2.5 Check the main flow** (below) before going further. Fix everything found.
 
 ## Phase 3: Remaining screens

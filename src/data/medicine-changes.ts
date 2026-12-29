@@ -8,6 +8,7 @@ import type { Database } from './database';
 import { deleteDose, listDosesToReconcile } from './doses';
 import { addMedicine, getMedicine, updateMedicine } from './medicines';
 import { listPatients } from './patients';
+import { closeRequests } from './refills';
 
 export function addSaved(database: Database, draft: MedicineDraft, now: number) {
   return database.write(async (writer) => {
@@ -35,7 +36,9 @@ function changeMedicine(
     const doses = await listDosesToReconcile(writer, toDateKey(now));
     const { from, apply } = plan(before, doses);
     for (const dose of dosesToReplan(id, doses, now, from)) await deleteDose(writer, dose.id);
-    await updateMedicine(writer, apply(before));
+    const after = apply(before);
+    await updateMedicine(writer, after);
+    if (after.archivedAt !== null) await closeRequests(writer, id);
     await reconcileWith(writer, now);
   });
 }

@@ -49,3 +49,11 @@ export type FamilyAlert = {
   createdAt: number;
   resolvedAt: number | null;
 };
+
+export type RefillRequest = {
+  id: string;
+  medicineId: string;
+  pharmacyName: string;
+  requestedAt: number;
+  status: 'requested' | 'closed';
+};

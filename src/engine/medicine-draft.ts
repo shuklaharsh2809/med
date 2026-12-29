@@ -1,4 +1,4 @@
-import { tidyAmount } from './stock';
+import { parseAmount, tidyAmount } from './stock';
 import type { Medicine } from './types';
 
 /** What the Add and Edit form holds. Amounts stay as typed text until they are saved. */
@@ -40,11 +40,6 @@ export function draftOf(medicine: Medicine): MedicineDraft {
   const { name, doseText, food, times, startDate, endDate, unit, expiryDate } = medicine;
   const amounts = { qtyPerDose: String(medicine.qtyPerDose), stock: String(medicine.stock) };
   return { name, doseText, food, times, startDate, endDate, unit, expiryDate, ...amounts };
-}
-
-/** Null for anything that is not a plain number of 0 or more, such as "1,5" or "-1". */
-function parseAmount(text: string) {
-  return /^(\d+\.?\d*|\.\d+)$/.test(text.trim()) ? Number(text) : null;
 }
 
 /** Everything to correct before saving, in the order the form shows it. */

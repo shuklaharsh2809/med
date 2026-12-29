@@ -1,7 +1,15 @@
 import { toDateKey } from '@/engine/dates';
 import { daysLeft, expiryState, isLowStock } from '@/engine/stock';
 import type { Medicine } from '@/engine/types';
+import { formatAmount } from '@/i18n/format';
 import { useLanguage } from '@/i18n/language';
+
+/** For example "30 left" or "200 ml left". */
+export function useStockLeft({ stock, unit }: Medicine) {
+  const { t } = useLanguage();
+  const amount = formatAmount(stock);
+  return t('stock.left', { count: unit === 'ml' ? `${amount} ml` : amount });
+}
 
 /** Low stock and expiry warnings in words. Empty when all is well. */
 export function useStockWarnings(medicine: Medicine, now: number) {

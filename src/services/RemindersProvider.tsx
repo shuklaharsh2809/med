@@ -4,6 +4,7 @@ import { Alert, AppState } from 'react-native';
 
 import { addDemoDose, confirmSaved, snoozeSaved, undoSaved } from '@/data/care';
 import { addSaved, editSaved, removeSaved } from '@/data/medicine-changes';
+import { receiveStock, requestRefill } from '@/data/refills';
 import { useSettings } from '@/data/settings-context';
 import { useDatabase } from '@/data/StorageProvider';
 import { undoEndsAt } from '@/engine/actions';
@@ -31,11 +32,21 @@ type RemindersValue = Reminders & {
   /** `opened` is the form as it was first shown. */
   editMedicine: (id: string, opened: MedicineDraft, draft: MedicineDraft) => Saved;
   removeMedicine: (id: string) => Saved;
+  requestRefill: (medicineId: string) => Saved;
+  receiveStock: (medicineId: string, received: number) => Saved;
 };
 
 const RemindersContext = createContext<RemindersValue | null>(null);
 
-const notLoaded: Reminders = { doses: [], openAlerts: [], medicines: [], patients: [], now: 0, access: null };
+const notLoaded: Reminders = {
+  doses: [],
+  openAlerts: [],
+  medicines: [],
+  refillRequests: [],
+  patients: [],
+  now: 0,
+  access: null,
+};
 
 const MAX_WAIT_MS = 60 * 60 * 1000;
 
@@ -124,6 +135,8 @@ export function RemindersProvider({ children }: { children: ReactNode }) {
     addMedicine: (draft) => change(() => addSaved(database, draft, Date.now())),
     editMedicine: (id, opened, draft) => change(() => editSaved(database, id, opened, draft, Date.now())),
     removeMedicine: (id) => change(() => removeSaved(database, id, Date.now())),
+    requestRefill: (medicineId) => change(() => requestRefill(database, medicineId, Date.now())),
+    receiveStock: (medicineId, received) => change(() => receiveStock(database, medicineId, received)),
   };
   return <RemindersContext value={value}>{children}</RemindersContext>;
 }

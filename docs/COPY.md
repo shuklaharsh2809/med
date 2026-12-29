@@ -141,6 +141,9 @@
 | `patient.about` | {age} years, {city} | {age} साल, {city} |
 | `family.noAlerts` | No alerts now | अभी कोई अलर्ट नहीं है |
 | `family.todayDoses` | Today's doses | आज की खुराकें |
+| `stock.days` | About {days} days left | लगभग {days} दिन की बची है |
+| `refill.received` | How much did you receive? | कितनी दवा मिली? |
+| `refill.receivedHelp` | This is added to what you already have. If the new pack has a different expiry date, change it in Medicines. | यह आपके पास बची दवा में जुड़ जाएगी। अगर नए पैकेट की एक्सपायरी तारीख़ अलग है, तो उसे दवाइयाँ में बदलें। |
 | `plans.noPayment` | No payment is taken in this demo. | इस डेमो में कोई भुगतान नहीं लिया जाता। |
 
 ## Spoken reminders

@@ -3,9 +3,11 @@ import { createContext, use, useCallback, useEffect, useState, type ReactNode } 
 import { Alert, AppState } from 'react-native';
 
 import { addDemoDose, confirmSaved, snoozeSaved, undoSaved } from '@/data/care';
+import { addSaved, editSaved, removeSaved } from '@/data/medicine-changes';
 import { useSettings } from '@/data/settings-context';
 import { useDatabase } from '@/data/StorageProvider';
 import { undoEndsAt } from '@/engine/actions';
+import type { MedicineDraft } from '@/engine/medicine-draft';
 import { nextChangeAt } from '@/engine/status';
 import { translate } from '@/i18n/translate';
 
@@ -14,14 +16,21 @@ import { notificationActions } from './notifications';
 import { refreshReminders, type Reminders } from './reminders';
 import { useSwitchRole } from './useSwitchRole';
 
+/** False when the change could not be saved. The user has already been told. */
+type Saved = Promise<boolean>;
+
 type RemindersValue = Reminders & {
-  confirm: (doseId: string) => Promise<void>;
-  undo: (doseId: string) => Promise<void>;
-  snooze: (doseId: string) => Promise<void>;
+  confirm: (doseId: string) => Saved;
+  undo: (doseId: string) => Saved;
+  snooze: (doseId: string) => Saved;
   /** Makes a reminder appear now, for showing the app. */
-  triggerDemo: () => Promise<void>;
-  allowNotifications: () => Promise<void>;
-  allowOnTimeAlarms: () => Promise<void>;
+  triggerDemo: () => Saved;
+  allowNotifications: () => Saved;
+  allowOnTimeAlarms: () => Saved;
+  addMedicine: (draft: MedicineDraft) => Saved;
+  /** `opened` is the form as it was first shown. */
+  editMedicine: (id: string, opened: MedicineDraft, draft: MedicineDraft) => Saved;
+  removeMedicine: (id: string) => Saved;
 };
 
 const RemindersContext = createContext<RemindersValue | null>(null);
@@ -48,13 +57,18 @@ export function RemindersProvider({ children }: { children: ReactNode }) {
 
   /** Runs a change, then brings doses and notifications up to date. */
   const change = useCallback(
-    (action: () => Promise<void>) =>
-      action()
-        .catch((error: unknown) => {
-          console.error('Could not save the change', error);
-          Alert.alert(translate(language, 'error.save'));
-        })
-        .then(refresh),
+    async (action: () => Promise<void>) => {
+      let saved = true;
+      try {
+        await action();
+      } catch (error) {
+        saved = false;
+        console.error('Could not save the change', error);
+        Alert.alert(translate(language, 'error.save'));
+      }
+      await refresh();
+      return saved;
+    },
     [language, refresh],
   );
 
@@ -107,6 +121,9 @@ export function RemindersProvider({ children }: { children: ReactNode }) {
       }),
     allowNotifications: () => change(askForNotifications),
     allowOnTimeAlarms: () => change(askForOnTimeAlarms),
+    addMedicine: (draft) => change(() => addSaved(database, draft, Date.now())),
+    editMedicine: (id, opened, draft) => change(() => editSaved(database, id, opened, draft, Date.now())),
+    removeMedicine: (id) => change(() => removeSaved(database, id, Date.now())),
   };
   return <RemindersContext value={value}>{children}</RemindersContext>;
 }

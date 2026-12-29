@@ -13,6 +13,10 @@ const symbols = {
   family: { ios: 'person.2.fill', android: 'group' },
   refill: { ios: 'shippingbox.fill', android: 'local_shipping' },
   more: { ios: 'line.3.horizontal', android: 'menu' },
+  add: { ios: 'plus.circle.fill', android: 'add_circle' },
+  remove: { ios: 'minus.circle.fill', android: 'do_not_disturb_on' },
+  edit: { ios: 'pencil', android: 'edit' },
+  calendar: { ios: 'calendar', android: 'calendar_month' },
   info: { ios: 'info.circle.fill', android: 'info' },
 } satisfies Record<string, SymbolViewProps['name']>;
 

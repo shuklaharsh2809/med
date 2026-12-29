@@ -14,7 +14,10 @@ export default function RootLayout() {
       <RemindersProvider>
         <StatusBar style="dark" />
         <DoseReminder />
-        <Stack screenOptions={{ headerShown: false }} />
+        <Stack screenOptions={{ headerShown: false }}>
+          {/* A stray swipe must not throw away a half-filled form. It has its own Back button. */}
+          <Stack.Screen name="medicine/[id]" options={{ gestureEnabled: false }} />
+        </Stack>
       </RemindersProvider>
     </StorageProvider>
   );

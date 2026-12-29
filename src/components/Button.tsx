@@ -14,14 +14,22 @@ const looks: Record<Kind, { background: ColorName; border: ColorName; text: Colo
   alert: { background: 'coralDark', border: 'coralDark', text: 'surface' },
 };
 
-type Props = { label: string; onPress: () => void; kind?: Kind; icon?: IconName; selected?: boolean };
+type Props = {
+  label: string;
+  /** For screen readers, when the label alone does not say which item it acts on. */
+  spokenLabel?: string;
+  onPress: () => void;
+  kind?: Kind;
+  icon?: IconName;
+  selected?: boolean;
+};
 
-export function Button({ label, onPress, kind = 'primary', icon, selected }: Props) {
+export function Button({ label, spokenLabel = label, onPress, kind = 'primary', icon, selected }: Props) {
   const look = looks[kind];
   return (
     <Pressable
       accessibilityRole="button"
-      accessibilityLabel={label}
+      accessibilityLabel={spokenLabel}
       accessibilityState={{ selected }}
       onPress={onPress}
       style={({ pressed }) => [

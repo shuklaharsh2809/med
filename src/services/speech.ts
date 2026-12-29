@@ -22,15 +22,19 @@ async function availableVoices() {
   }
 }
 
-/** The phone's voice for this language, or null when it has none. */
+/**
+ * Google's voices for Android. "-network" speaks through the internet, and "-language" may choose to.
+ * Both would send the medicine name off the phone, and fail without a connection.
+ * Not yet covered: a "-local" voice the phone has not downloaded also goes online (task 1.4).
+ */
+const mayGoOnline = (voice: Speech.Voice) => /-(network|language)$/.test(voice.identifier);
+
+/** The phone's own voice for this language, or null when it has none. */
 export async function findVoice(language: Language): Promise<Speech.Voice | null> {
   const voices = (await availableVoices()).filter(
-    (voice) => normalise(voice.language).split('-')[0] === language,
+    (voice) => normalise(voice.language).split('-')[0] === language && !mayGoOnline(voice),
   );
-  // Android marks voices that need the internet. Use one only when there is nothing else.
-  const score = (voice: Speech.Voice) =>
-    (normalise(voice.language) === normalise(preferred[language]) ? 2 : 0) +
-    (voice.identifier.endsWith('-network') ? 0 : 1);
+  const score = (voice: Speech.Voice) => (normalise(voice.language) === normalise(preferred[language]) ? 1 : 0);
   // The phone lists voices in a changing order. Sorting by name keeps the voice the same every time.
   const byChoice = (a: Speech.Voice, b: Speech.Voice) =>
     score(b) - score(a) || a.identifier.localeCompare(b.identifier);

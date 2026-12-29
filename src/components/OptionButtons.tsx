@@ -8,7 +8,8 @@ import { Button } from './Button';
 type Props<T extends string> = {
   title: string;
   options: { value: T; label: string }[];
-  value: T;
+  /** Null until the user has chosen. */
+  value: T | null;
   onChange: (value: T) => void;
 };
 

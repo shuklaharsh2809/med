@@ -17,12 +17,18 @@ const chosen = async (language: 'hi' | 'en') => (await findVoice(language))?.ide
 
 beforeEach(() => jest.clearAllMocks());
 
-test('prefers an Indian voice that works offline, then any voice of the language', async () => {
-  phoneHas('en-US-local', 'en_IN-network', 'en_IN-local', 'hi-IN-local');
+test('prefers an Indian voice, then any voice of the language', async () => {
+  phoneHas('en-US-local', 'en_IN-local', 'hi-IN-local');
   expect(await chosen('en')).toBe('en_IN-local');
-  phoneHas('en-US-local', 'hi-IN-network');
+  phoneHas('en-US-local', 'hi-IN-local');
   expect(await chosen('en')).toBe('en-US-local');
-  expect(await chosen('hi')).toBe('hi-IN-network');
+});
+
+test('never uses a voice that could send the medicine name over the internet', async () => {
+  phoneHas('hi-IN-language', 'hi-IN-network', 'hi-IN-x-local');
+  expect(await chosen('hi')).toBe('hi-IN-x-local');
+  phoneHas('hi-IN-language', 'hi-IN-network');
+  expect(await chosen('hi')).toBeUndefined();
 });
 
 test('picks the same voice whatever order the phone lists them in', async () => {

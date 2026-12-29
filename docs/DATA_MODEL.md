@@ -77,6 +77,7 @@ Store file names relative to the document directory and join them when reading. 
 ## Creating dose rows
 - On reconcile (see REMINDER_FLOW.md), create missing rows from the last reconciled date through today + 7 days. The deterministic ID makes this safe to repeat.
 - Respect start and end dates (both inclusive), and never create a dose earlier than the medicine's `scheduleFrom`. Set it to now when a medicine is added or edited; otherwise adding an 08:00 timing at 15:00 would create a dose for this morning and wrongly alert family. Seeded medicines use 7 days ago.
+- Changes to medicines go through `src/data/medicine-changes.ts`. An edit replaces stock only if the user changed it, because a dose may be confirmed while the form is open.
 - Editing or archiving a medicine deletes its future, unanswered rows and recreates them if needed. Past, taken and currently due rows never change. Order inside one write: reconcile, delete the rows from `dosesToReplan`, save the medicine with `scheduleFrom = now`, then reconcile again.
 
 ## Stock maths

@@ -48,10 +48,10 @@ More contains Prescriptions, History, Plans, Settings, Switch role, Demo mode an
 - Empty state: "No medicines today" with an Add medicine button.
 
 ### 3. Medicines, and Add/Edit medicine
-- List shows name, dose, timings, stock left and warnings. Tap to edit; removal asks for confirmation.
+- List shows name, dose, timings, stock left and warnings, with Edit and Remove buttons. Removal asks for confirmation.
 - Fields: name; dose as written by the doctor (free text, never interpreted); quantity per dose; unit (tablet, ml, other); one or more timings; before/after food; start date; end date (optional); quantity in stock; expiry date.
-- Validation: name, dose text and at least one timing are required; quantity per dose > 0; stock ≥ 0; decimals allowed (half a tablet); end date not before start date; no duplicate timings. Errors are in words beside the field.
-- Use steppers and native date/time pickers rather than typing where possible. Split the form into short steps.
+- Validation: name, dose text, before/after food, at least one timing, stock and expiry date are required, and none is filled in with a guess; quantity per dose > 0; stock ≥ 0; decimals allowed (half a tablet); end date not before start date; no duplicate timings. Errors are in words beside the field.
+- Use steppers and native date/time pickers rather than typing where possible. Split the form into short steps. An existing medicine can be saved from any step.
 
 ### 4. Prescriptions
 - Take a photo or choose one, view full screen, delete with confirmation.

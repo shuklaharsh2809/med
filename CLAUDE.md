@@ -27,7 +27,7 @@ If two documents disagree, the safety rules win, then REMINDER_FLOW, then DATA_M
 ## Stack
 - Node 22.13+ (22.x) or 24.3+ (24.x); Node 20 is not supported by this SDK
 - Expo SDK 58, React Native, TypeScript (strict), Expo Router
-- `expo-sqlite`, `expo-notifications`, `expo-speech`, `expo-audio`, `expo-image-picker`, `expo-file-system`, `expo-symbols` (icons)
+- `expo-sqlite`, `expo-notifications`, `expo-speech`, `expo-audio`, `expo-image-picker`, `expo-file-system`, `expo-symbols` (icons), `@react-native-community/datetimepicker`
 - Jest and React Native Testing Library
 - Install Expo and React Native packages with `npx expo install`, never plain `npm install`.
 - Expo APIs change between versions. Read the page for this SDK at `https://docs.expo.dev/versions/v58.0.0/` before using one, rather than relying on memory.

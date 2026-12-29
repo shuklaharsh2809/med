@@ -6,32 +6,34 @@ import { reconcile } from '@/engine/reconcile';
 import type { Dose } from '@/engine/types';
 
 import { addAlert, getAlertForDose, setAlertResolved } from './alerts';
-import type { Database } from './database';
+import type { Database, Writer } from './database';
 import { addDose, getDose, listDosesToReconcile, updateDose } from './doses';
 import { getStock, listMedicines, setStock } from './medicines';
 import { listPatients } from './patients';
 import { loadValue, saveValue } from './settings';
 
-/** Brings saved doses and family alerts up to date. Safe to run at any time. */
-export function reconcileSaved(database: Database, now: number) {
-  return database.write(async (writer) => {
-    const today = toDateKey(now);
-    const last = await loadValue(writer, 'lastReconciledDate');
-    // Also covers a phone clock that was moved back.
-    const fromDate = typeof last === 'string' && last < today ? last : today;
-    const result = reconcile({
-      medicines: await listMedicines(writer),
-      doses: await listDosesToReconcile(writer, fromDate),
-      patients: await listPatients(writer),
-      fromDate,
-      now,
-    });
-    for (const dose of result.dosesToAdd) await addDose(writer, dose);
-    for (const dose of result.dosesToUpdate) await updateDose(writer, dose);
-    for (const alert of result.alertsToAdd) await addAlert(writer, alert);
-    await saveValue(writer, 'lastReconciledDate', today);
+/** Use inside a larger write. Otherwise call `reconcileSaved`. */
+export async function reconcileWith(writer: Writer, now: number) {
+  const today = toDateKey(now);
+  const last = await loadValue(writer, 'lastReconciledDate');
+  // Also covers a phone clock that was moved back.
+  const fromDate = typeof last === 'string' && last < today ? last : today;
+  const result = reconcile({
+    medicines: await listMedicines(writer),
+    doses: await listDosesToReconcile(writer, fromDate),
+    patients: await listPatients(writer),
+    fromDate,
+    now,
   });
+  for (const dose of result.dosesToAdd) await addDose(writer, dose);
+  for (const dose of result.dosesToUpdate) await updateDose(writer, dose);
+  for (const alert of result.alertsToAdd) await addAlert(writer, alert);
+  await saveValue(writer, 'lastReconciledDate', today);
 }
+
+/** Brings saved doses and family alerts up to date. Safe to run at any time. */
+export const reconcileSaved = (database: Database, now: number) =>
+  database.write((writer) => reconcileWith(writer, now));
 
 type Change = (dose: Dose, stock: number) => { dose: Dose; stock: number };
 

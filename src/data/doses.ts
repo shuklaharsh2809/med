@@ -29,3 +29,7 @@ export function getDose(reader: Reader, id: string) {
 export function updateDose(writer: Writer, { id, ...changes }: Dose) {
   return updateRow(writer, 'doses', id, changes);
 }
+
+export function deleteDose(writer: Writer, id: string) {
+  return writer.run('DELETE FROM doses WHERE id = ?', [id]);
+}

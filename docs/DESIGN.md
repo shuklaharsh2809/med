@@ -41,6 +41,7 @@ Aim for at least 4.5 for text and 3 for large text and icons. Light theme only i
 - Main buttons: full width, at least 60 high. Every touch target at least 48 × 48, with 12 between targets.
 - One main action per screen. Avoid more than two buttons on a card.
 - No swipe-only, long-press-only or hover actions. No icon-only buttons.
+- Ask questions with `Confirm`, not the phone's own pop-up, whose text is too small on Android. Do not cover the screen with a `Modal`: on iPhone it would stop a dose reminder from appearing.
 - Respect safe areas. The keyboard must not cover the active field or the Save button.
 
 ## Status: always icon + word

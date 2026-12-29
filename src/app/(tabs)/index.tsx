@@ -28,7 +28,7 @@ export default function Today() {
         {isLoaded && todays.length === 0 && (
           <>
             <AppText>{t('today.empty')}</AppText>
-            <Button label={t('medicine.add')} onPress={() => router.navigate('/medicines')} />
+            <Button label={t('medicine.add')} icon="add" onPress={() => router.navigate('/medicine/new')} />
           </>
         )}
         {todays.map((dose) => (

@@ -52,6 +52,7 @@
 | `stock.left` | {count} left | {count} बची हैं |
 | `stock.low` | Low stock: about {days} days left | दवा कम है: लगभग {days} दिन की बची है |
 | `stock.expiring` | Expires in {days} days | {days} दिन में एक्सपायर होगी |
+| `stock.expiresToday` | Expires today | आज एक्सपायर होगी |
 | `refill.request` | Request refill | रिफ़िल मँगाएँ |
 | `refill.sent` | Request sent (demo) | अनुरोध भेजा गया (डेमो) |
 | `refill.updateStock` | Update stock | स्टॉक अपडेट करें |
@@ -88,6 +89,54 @@
 | `settings.language` | Language | भाषा |
 | `settings.textSize` | Text size | अक्षरों का आकार |
 | `screen.notReady` | This screen is not ready yet. | यह स्क्रीन अभी तैयार नहीं है। |
+| `medicine.editTitle` | Edit medicine | दवा की जानकारी बदलें |
+| `medicine.empty` | No medicines added yet | अभी कोई दवा नहीं जोड़ी गई है |
+| `medicine.edit` | Edit | बदलें |
+| `medicine.remove` | Remove | हटाएँ |
+| `medicine.editFor` | Edit {medicine} | {medicine} की जानकारी बदलें |
+| `medicine.removeFor` | Remove {medicine} | {medicine} हटाएँ |
+| `medicine.removeTitle` | Remove {medicine}? | {medicine} हटानी है? |
+| `medicine.removeBody` | Its reminders will stop. Past doses stay in History. | इसके रिमाइंडर बंद हो जाएँगे। पुरानी खुराकें इतिहास में रहेंगी। |
+| `medicine.name` | Medicine name | दवा का नाम |
+| `medicine.food` | Before or after food? | खाने से पहले या बाद में? |
+| `medicine.times` | Times each day | हर दिन के समय |
+| `medicine.addTime` | Add a time | समय जोड़ें |
+| `medicine.removeTime` | Remove {time} | {time} हटाएँ |
+| `medicine.startDate` | Start date | शुरू करने की तारीख़ |
+| `medicine.endDate` | Last date | आख़िरी तारीख़ |
+| `medicine.noEndDate` | No last date | आख़िरी तारीख़ नहीं है |
+| `medicine.unit` | How is it measured? | दवा कैसे नापी जाती है? |
+| `medicine.qty` | How much is used each time | हर बार कितनी इस्तेमाल होती है |
+| `medicine.qtyHelp` | Used only to count your stock. | यह सिर्फ़ बची हुई दवा गिनने के लिए है। |
+| `medicine.stock` | How much you have now | अभी आपके पास कितनी है |
+| `medicine.expiry` | Expiry date | एक्सपायरी तारीख़ |
+| `medicine.expiryLine` | Expiry date: {date} | एक्सपायरी तारीख़: {date} |
+| `medicine.starts` | Starts on {date} | {date} से शुरू |
+| `medicine.ends` | Last date: {date} | आख़िरी तारीख़: {date} |
+| `unit.tablet` | Tablets | गोलियाँ |
+| `unit.ml` | Liquid (ml) | पीने वाली दवा (ml) |
+| `unit.other` | Other | अन्य |
+| `amount.less` | Less | कम करें |
+| `amount.more` | More | बढ़ाएँ |
+| `form.step` | Step {step} of {total} | चरण {step} / {total} |
+| `form.next` | Next | आगे |
+| `form.back` | Back | पीछे |
+| `form.save` | Save | सेव करें |
+| `form.cancel` | Cancel | रद्द करें |
+| `form.choose` | Choose | चुनें |
+| `form.done` | Done | हो गया |
+| `form.leaveTitle` | Leave without saving? | बिना सेव किए बाहर जाना है? |
+| `form.leave` | Leave | बाहर जाएँ |
+| `form.stay` | Stay | यहीं रहें |
+| `problem.name` | Please enter the medicine name. | कृपया दवा का नाम लिखें। |
+| `problem.doseText` | Please enter the dose as the doctor wrote it. | कृपया खुराक वैसी ही लिखें जैसी डॉक्टर ने लिखी है। |
+| `problem.food` | Please choose before or after food. | कृपया चुनें: खाने से पहले या बाद में। |
+| `problem.noTimes` | Please add at least one time. | कृपया कम से कम एक समय जोड़ें। |
+| `problem.sameTime` | The same time is added twice. Please remove one. | एक ही समय दो बार जुड़ा है। कृपया एक हटाएँ। |
+| `problem.endDate` | The last date is before the start date. | आख़िरी तारीख़ शुरू करने की तारीख़ से पहले है। |
+| `problem.qtyPerDose` | Please enter a number more than 0. | कृपया 0 से बड़ी संख्या लिखें। |
+| `problem.stock` | Please enter a number, 0 or more. | कृपया 0 या उससे बड़ी संख्या लिखें। |
+| `problem.expiryDate` | Please choose the expiry date on the pack. | कृपया पैकेट पर लिखी एक्सपायरी तारीख़ चुनें। |
 | `plans.noPayment` | No payment is taken in this demo. | इस डेमो में कोई भुगतान नहीं लिया जाता। |
 
 ## Spoken reminders

@@ -28,13 +28,19 @@ Work in order, one task at a time. A task is ticked only when its check passes. 
   *Not tested: a phone without a Hindi voice, screen readers, real phones.*
   *Check: Hindi and English both speak; sound plays only once.*
 
+- [ ] **1.4 Keep the voice on the phone (Android).** Detect Hindi and English voices that are not downloaded, and never use them. Expo does not report this, so it needs a small native module.
+  *Found 29 Dec 2026 on the emulator: with no Hindi voice downloaded, Google's engine tried to speak "Medicine C" through its server and failed. This breaks safety rule 7.*
+  *Check: with no downloaded Hindi voice, the chime plays and the log shows no server voice; after downloading it, Hindi speaks in airplane mode.*
+
 ## Phase 2: Four main screens
 - [x] **2.1 Tabs, roles and Today**, including demo mode.
   *Tested 28 Dec 2026 on the emulator and simulator: tabs, role switch, demo reminder, confirm, undo, "Not confirmed" after 20 seconds with a saved alert. On the emulator only: low-stock and expiry notices, the sharing-off message, and the largest text in both languages.*
   *Fixed here: just after an Android phone started, the reminder played no voice.*
   *Not tested: real phones, screen readers, tapping a notification while in the Family role.*
   *Medicines, Family and Refill show "not ready yet" until their tasks. Language and text size sit on More until 3.2.*
-- [ ] **2.2 Medicines and Add/Edit medicine.**
+- [x] **2.2 Medicines and Add/Edit medicine.**
+  *Tested 29 Dec 2026 on the emulator and simulator, in Hindi: adding and editing, the time and date pickers, a real 9:00 PM reminder arriving over the open form with nothing lost, and leaving without saving. On the emulator only: English, the largest text size, duplicate times, removing, editing as a family member, and the Android Back button.*
+  *Not tested: real phones, screen readers.*
 - [ ] **2.3 Family Care**, including the permission guard.
 - [ ] **2.4 Refill**, including Update stock.
 - [ ] **2.5 Check the main flow** (below) before going further. Fix everything found.

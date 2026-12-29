@@ -1,6 +1,7 @@
 import { confirmDose, snoozeDose, undoConfirm } from '@/engine/actions';
 import { alertAfterChange } from '@/engine/alerts';
 import { toDateKey } from '@/engine/dates';
+import { createDemoDose, pickDemoMedicine } from '@/engine/doses';
 import { reconcile } from '@/engine/reconcile';
 import type { Dose } from '@/engine/types';
 
@@ -59,3 +60,12 @@ export const undoSaved = (database: Database, doseId: string, now: number) =>
 
 export const snoozeSaved = (database: Database, doseId: string, now: number) =>
   changeDose(database, doseId, (dose, stock) => ({ dose: snoozeDose(dose, now), stock }));
+
+/** Makes a dose due now. False when there is no medicine to use. */
+export function addDemoDose(database: Database, now: number) {
+  return database.write(async (writer) => {
+    const medicine = pickDemoMedicine(await listMedicines(writer), toDateKey(now));
+    if (medicine) await addDose(writer, createDemoDose(medicine, String(now), now));
+    return medicine !== null;
+  });
+}

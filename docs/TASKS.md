@@ -9,7 +9,6 @@ Work in order, one task at a time. A task is ticked only when its check passes. 
   *Check: app opens on an Android emulator and iPhone simulator; `npm run check` passes.*
 - [x] **0.2 Theme, text and shared components.** Colours, text scaling, both languages, Button, Card, StatusBadge, Screen, Notice.
   *Tested 28 Dec 2026 on the emulator and simulator: Hindi and English at the largest text size. Hindi was also checked with a very large phone font (Android 2.0x, iPhone accessibility-large). Screen readers and real phones not tested. Android status bar icons are now dark. Language and text size are not saved yet; task 0.3 adds that.*
-  *`src/app/index.tsx` is a temporary component preview until task 2.1.*
   *Check: components look right in both languages at the largest text size.*
 - [x] **0.3 Database, repositories and sample data.** Also save the language and text size settings.
   *Tested 28 Dec 2026 on the emulator and simulator: sample data, language and text size remain after restarting, with no duplicates. The "could not open" and "could not save" messages were not triggered on a device.*
@@ -30,7 +29,11 @@ Work in order, one task at a time. A task is ticked only when its check passes. 
   *Check: Hindi and English both speak; sound plays only once.*
 
 ## Phase 2: Four main screens
-- [ ] **2.1 Tabs, roles and Today**, including demo mode.
+- [x] **2.1 Tabs, roles and Today**, including demo mode.
+  *Tested 28 Dec 2026 on the emulator and simulator: tabs, role switch, demo reminder, confirm, undo, "Not confirmed" after 20 seconds with a saved alert. On the emulator only: low-stock and expiry notices, the sharing-off message, and the largest text in both languages.*
+  *Fixed here: just after an Android phone started, the reminder played no voice.*
+  *Not tested: real phones, screen readers, tapping a notification while in the Family role.*
+  *Medicines, Family and Refill show "not ready yet" until their tasks. Language and text size sit on More until 3.2.*
 - [ ] **2.2 Medicines and Add/Edit medicine.**
 - [ ] **2.3 Family Care**, including the permission guard.
 - [ ] **2.4 Refill**, including Update stock.

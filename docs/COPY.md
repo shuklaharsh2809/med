@@ -72,6 +72,22 @@
 | `notification.allowAlarms` | Allow alarms | अलार्म की अनुमति दें |
 | `error.reminders` | Reminders could not be set. Please close the app and open it again. | रिमाइंडर सेट नहीं हो पाए। कृपया ऐप बंद करके फिर से खोलें। |
 | `reminder.more` | More medicines due now: {count} | अभी लेने वाली और दवाइयाँ: {count} |
+| `common.on` | On | चालू |
+| `common.off` | Off | बंद |
+| `common.notNow` | Not now | अभी नहीं |
+| `today.empty` | No medicines today | आज कोई दवा नहीं है |
+| `dose.again` | Reminder again at {time} | {time} पर फिर से याद दिलाएँगे |
+| `dose.confirmed` | {medicine}: taken | {medicine}: ले ली |
+| `stock.for` | {medicine}: {text} | {medicine}: {text} |
+| `demo.mode` | Demo mode | डेमो मोड |
+| `demo.label` | Demo | डेमो |
+| `demo.noMedicine` | Please add a medicine first. | कृपया पहले एक दवा जोड़ें। |
+| `role.title` | Who is using the phone? | फ़ोन कौन चला रहा है? |
+| `role.patientOnly` | This reminder is for the patient. | यह रिमाइंडर मरीज़ के लिए है। |
+| `role.switchToPatient` | Switch to patient | मरीज़ वाला हिस्सा खोलें |
+| `settings.language` | Language | भाषा |
+| `settings.textSize` | Text size | अक्षरों का आकार |
+| `screen.notReady` | This screen is not ready yet. | यह स्क्रीन अभी तैयार नहीं है। |
 | `plans.noPayment` | No payment is taken in this demo. | इस डेमो में कोई भुगतान नहीं लिया जाता। |
 
 ## Spoken reminders

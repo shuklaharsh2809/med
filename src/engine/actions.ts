@@ -20,6 +20,11 @@ export function canUndo(dose: Dose, now: number) {
   return dose.takenAt !== null && now - dose.takenAt < UNDO_MS;
 }
 
+/** When the undo button must disappear, or null if it is not showing. */
+export function undoEndsAt(dose: Dose, now: number) {
+  return dose.takenAt !== null && canUndo(dose, now) ? dose.takenAt + UNDO_MS : null;
+}
+
 // An action that is not allowed changes nothing, so a double tap is harmless.
 
 /** Having no stock never stops a confirmation. */

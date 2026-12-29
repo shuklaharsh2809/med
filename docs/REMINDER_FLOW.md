@@ -67,6 +67,7 @@ Run it on app start, on return to foreground, after any change to medicines, dos
 - `expo-speech` with an Indian voice (`hi-IN` or `en-IN`) if the phone has one, rate about 0.85. Always pass the exact `voice` with a bare `language` (`hi`). On Android, `language: 'hi-IN'` is silently ignored and Hindi is read by an English voice.
 - Do not wait only for `onDone` or `onStopped`: Android does not always send them. `src/services/speech.ts` handles this.
 - Call `Speech.stop()` before starting a new reminder and on confirm.
+- On Android, `getAvailableVoicesAsync()` fails until the voice engine has started. Retry for a few seconds, and stay silent if the dose was answered meanwhile.
 - Use `getAvailableVoicesAsync()` to check for a Hindi voice. If there is none, still show the Hindi text and play the sound, and explain in Settings how to install a voice. Never read Hindi text with an English voice.
 - On an iPhone in silent mode, speech makes no sound. Mention this next to the voice setting.
 

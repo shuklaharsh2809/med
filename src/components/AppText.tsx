@@ -1,4 +1,4 @@
-import { Platform, Text, type TextProps } from 'react-native';
+import { Platform, StyleSheet, Text, type TextProps } from 'react-native';
 
 import { colors, type ColorName } from '@/theme/colors';
 import { textStyles, type TextVariant } from '@/theme/sizes';
@@ -19,6 +19,7 @@ export function AppText({ variant = 'body', color = 'ink', style, ...rest }: Pro
       accessibilityRole={variant === 'heading' ? 'header' : undefined}
       {...rest}
       style={[
+        styles.room,
         { color: colors[color], fontSize: fontSize * scale, fontWeight },
         setsLineHeight && { lineHeight: lineHeight * scale },
         style,
@@ -26,3 +27,8 @@ export function AppText({ variant = 'body', color = 'ink', style, ...rest }: Pro
     />
   );
 }
+
+const styles = StyleSheet.create({
+  // Some Hindi marks reach past the edge of their word and would be cut off without this.
+  room: { paddingHorizontal: 4, marginHorizontal: -4 },
+});

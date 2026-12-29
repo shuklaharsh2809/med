@@ -54,3 +54,38 @@ test('stopping finishes even when the phone does not report it', async () => {
   await stopSpeaking();
   await expect(speaking).resolves.toBeUndefined();
 });
+
+describe('when the voice engine is still starting', () => {
+  beforeEach(() => jest.useFakeTimers());
+  afterEach(() => jest.useRealTimers());
+
+  const startsAfterOneRefusal = () => {
+    phoneHas('en-IN-local');
+    mocked.getAvailableVoicesAsync.mockRejectedValueOnce(new Error('not ready'));
+  };
+
+  test('waits for it, then speaks', async () => {
+    startsAfterOneRefusal();
+    const speaking = speak('Time for your medicine', 'en');
+    await jest.advanceTimersByTimeAsync(1000);
+    expect(mocked.speak).toHaveBeenCalledTimes(1);
+    await stopSpeaking();
+    await speaking;
+  });
+
+  test('says nothing if the reminder was answered meanwhile', async () => {
+    startsAfterOneRefusal();
+    const speaking = speak('Time for your medicine', 'en');
+    await stopSpeaking();
+    await jest.advanceTimersByTimeAsync(1000);
+    await speaking;
+    expect(mocked.speak).not.toHaveBeenCalled();
+  });
+
+  test('gives up with an error if it never starts', async () => {
+    mocked.getAvailableVoicesAsync.mockRejectedValue(new Error('not ready'));
+    const failed = expect(speak('Time for your medicine', 'en')).rejects.toThrow('not ready');
+    await jest.advanceTimersByTimeAsync(10_000);
+    await failed;
+  });
+});

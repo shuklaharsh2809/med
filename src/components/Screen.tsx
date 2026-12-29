@@ -11,7 +11,8 @@ type Props = { title: string; children: ReactNode };
 
 export function Screen({ title, children }: Props) {
   return (
-    <SafeAreaView style={styles.screen}>
+    // The tab bar already leaves room at the bottom.
+    <SafeAreaView edges={['top', 'left', 'right']} style={styles.screen}>
       <ScrollView contentContainerStyle={styles.content} keyboardShouldPersistTaps="handled">
         <AppText variant="heading" color="tealDark">
           {title}

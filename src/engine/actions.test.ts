@@ -1,4 +1,4 @@
-import { canConfirm, canSnooze, canUndo, confirmDose, snoozeDose, undoConfirm } from './actions';
+import { canConfirm, canSnooze, canUndo, confirmDose, snoozeDose, undoConfirm, undoEndsAt } from './actions';
 import { getStatus } from './status';
 import { at, makeDose, MINUTE } from './testing/fixtures';
 
@@ -42,6 +42,8 @@ test('undo works for 10 seconds, and only on a confirmed dose', () => {
   const { dose: taken, stock } = confirmDose(dose, 30, start);
   expect(canUndo(taken, start + 9_999)).toBe(true);
   expect(canUndo(taken, start + 10_000)).toBe(false);
+  expect(undoEndsAt(taken, start + 1)).toBe(start + 10_000);
+  expect(undoEndsAt(taken, start + 10_000)).toBeNull();
   expect(undoConfirm(taken, stock, start + 10_000)).toEqual({ dose: taken, stock });
   expect(undoConfirm(dose, 30, start)).toEqual({ dose, stock: 30 });
 });

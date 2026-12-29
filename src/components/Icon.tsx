@@ -9,6 +9,10 @@ const symbols = {
   bell: { ios: 'bell.fill', android: 'notifications' },
   tick: { ios: 'checkmark.circle.fill', android: 'check_circle' },
   alert: { ios: 'exclamationmark.circle.fill', android: 'error' },
+  medicine: { ios: 'pills.fill', android: 'medication' },
+  family: { ios: 'person.2.fill', android: 'group' },
+  refill: { ios: 'shippingbox.fill', android: 'local_shipping' },
+  more: { ios: 'line.3.horizontal', android: 'menu' },
   info: { ios: 'info.circle.fill', android: 'info' },
 } satisfies Record<string, SymbolViewProps['name']>;
 

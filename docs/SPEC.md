@@ -59,7 +59,7 @@ More contains Prescriptions, History, Plans, Settings, Switch role, Demo mode an
 
 ### 5. Family Care
 - Each patient's name, age and city, with today's doses and statuses.
-- Open alerts at the top: "Dose not confirmed, please check", with patient, medicine and time.
+- Open alerts at the top: "Dose not confirmed, please check", with patient, medicine and time. Show those from today and yesterday; older ones are in History.
 - If the dose is confirmed later, the alert closes and shows "Confirmed later at 9:40".
 - If the patient chose "Remind me later", show that, so family is not worried needlessly.
 

@@ -79,12 +79,12 @@ export function newMedicine(draft: MedicineDraft, ids: Pick<Medicine, 'id' | 'pa
 
 /**
  * `opened` is the form as it was first shown. Stock is replaced only if the user changed it,
- * because a dose may have been confirmed while the form was open.
+ * because a dose may have been confirmed while the form was open. For `from`, see `editStartsAt`.
  */
-export function editMedicine(current: Medicine, opened: MedicineDraft, draft: MedicineDraft, now: number): Medicine {
+export function editMedicine(current: Medicine, opened: MedicineDraft, draft: MedicineDraft, from: number): Medicine {
   const values = valuesOf(draft);
   const stock = draft.stock === opened.stock ? current.stock : values.stock;
-  return { ...current, ...values, stock, scheduleFrom: now };
+  return { ...current, ...values, stock, scheduleFrom: from };
 }
 
 export const addTime = (times: string[], time: string) => [...times, time].sort();

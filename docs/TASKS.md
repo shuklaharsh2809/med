@@ -43,7 +43,11 @@ Work in order, one task at a time. A task is ticked only when its check passes. 
 - [x] **2.2 Medicines and Add/Edit medicine.**
   *Tested 29 Dec 2026 on the emulator and simulator, in Hindi: adding and editing, the time and date pickers, a real 9:00 PM reminder arriving over the open form with nothing lost, and leaving without saving. On the emulator only: English, the largest text size, duplicate times, removing, editing as a family member, and the Android Back button.*
   *Not tested: real phones, screen readers.*
-- [ ] **2.3 Family Care**, including the permission guard.
+- [x] **2.3 Family Care**, including the permission guard.
+  *Tested 29 Dec 2026. Emulator (Hindi, largest text) and simulator (English): a demo dose left unanswered shows the alert, and confirming it later closes the alert. On the emulator only: the alert appears while the Family screen is open, "Confirmed later at", and the sharing-off message hiding an open alert.*
+  *Also here: if a medicine was already taken today, changed times start tomorrow (checked by automated tests; only the note was seen on the emulator).*
+  *Alerts from today and yesterday are shown; older ones wait for History (3.4). Not tested: real phones, screen readers.*
+  *Test with the emulator's `-no-audio` option, so reminders do not speak through the computer.*
 - [ ] **2.4 Refill**, including Update stock.
 - [ ] **2.5 Check the main flow** (below) before going further. Fix everything found.
 

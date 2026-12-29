@@ -21,11 +21,12 @@ type Props = {
   today: string;
   /** An existing medicine is already complete, so it can be saved from any step. */
   canSaveAnytime: boolean;
+  timesNote?: string;
   /** False when it could not be saved. The form then stays open. */
   onSave: (opened: MedicineDraft, draft: MedicineDraft) => Promise<boolean>;
 };
 
-export function MedicineForm({ title, initial, today, canSaveAnytime, onSave }: Props) {
+export function MedicineForm({ title, initial, today, canSaveAnytime, timesNote, onSave }: Props) {
   const { t } = useLanguage();
   const [opened] = useState(initial);
   const [draft, setDraft] = useState(initial);
@@ -110,6 +111,7 @@ export function MedicineForm({ title, initial, today, canSaveAnytime, onSave }: 
             update={(change) => setDraft((current) => ({ ...current, ...change(current) }))}
             errorFor={errorFor}
             pick={pick}
+            timesNote={timesNote}
           />
           {/* Repeats the first problem here, because its field may have scrolled off the screen. */}
           {shown.length > 0 && <Notice tone="alert" text={t(`problem.${shown[0]}`)} />}

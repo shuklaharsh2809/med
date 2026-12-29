@@ -28,8 +28,12 @@ export function DoseCard({ dose, canAnswer }: Props) {
     status === 'upcoming' && dose.snoozeCount > 0
       ? t('dose.again', { time: formatTime(toTime(dose.cycleStartAt)) })
       : null;
+  const confirmedLater =
+    dose.takenAt !== null && dose.notConfirmedAt !== null
+      ? t('dose.confirmedLater', { time: formatTime(toTime(dose.takenAt)) })
+      : null;
   const demo = dose.source === 'demo' ? t('demo.label') : null;
-  const sentence = [time, dose.medicineName, dose.doseText, food, t(`status.${status}`), again, demo];
+  const sentence = [time, dose.medicineName, dose.doseText, food, t(`status.${status}`), again, confirmedLater, demo];
 
   return (
     <Card tone={tones[status]}>
@@ -43,6 +47,7 @@ export function DoseCard({ dose, canAnswer }: Props) {
         <AppText variant="strong">{dose.doseText}</AppText>
         <AppText>{food}</AppText>
         {again && <AppText>{again}</AppText>}
+        {confirmedLater && <AppText>{confirmedLater}</AppText>}
       </View>
       {canAnswer && status === 'notConfirmed' && <AppText>{t('safety.missedDose')}</AppText>}
       {canAnswer && canConfirm(dose, now) && (

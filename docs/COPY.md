@@ -137,6 +137,10 @@
 | `problem.qtyPerDose` | Please enter a number more than 0. | कृपया 0 से बड़ी संख्या लिखें। |
 | `problem.stock` | Please enter a number, 0 or more. | कृपया 0 या उससे बड़ी संख्या लिखें। |
 | `problem.expiryDate` | Please choose the expiry date on the pack. | कृपया पैकेट पर लिखी एक्सपायरी तारीख़ चुनें। |
+| `medicine.timesNote` | This medicine was already taken today, so new times start tomorrow. | यह दवा आज ली जा चुकी है, इसलिए नए समय कल से शुरू होंगे। |
+| `patient.about` | {age} years, {city} | {age} साल, {city} |
+| `family.noAlerts` | No alerts now | अभी कोई अलर्ट नहीं है |
+| `family.todayDoses` | Today's doses | आज की खुराकें |
 | `plans.noPayment` | No payment is taken in this demo. | इस डेमो में कोई भुगतान नहीं लिया जाता। |
 
 ## Spoken reminders

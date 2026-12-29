@@ -1,6 +1,7 @@
 import { addDays, toEpoch } from '@/engine/dates';
 import type { FamilyAlert } from '@/engine/types';
 
+import { listOpenAlerts } from './alerts';
 import { confirmSaved, reconcileSaved, snoozeSaved, undoSaved } from './care';
 import type { Database } from './database';
 import { getDose, listDoses } from './doses';
@@ -75,4 +76,16 @@ test('reopening after 10 days fills in every day', async () => {
   await reconcileSaved(database, toEpoch(later, '23:00'));
   expect(await listDoses(database, addDays(today, 1), later)).toHaveLength(50);
   expect(await alerts(database)).toHaveLength(52);
+});
+
+test('open alerts are listed newest first until the dose is confirmed', async () => {
+  const database = await openWithSampleData();
+  const late = due + 60 * MINUTE;
+  await reconcileSaved(database, late);
+  const listed = async (from: string) => (await listOpenAlerts(database, from)).map(({ id }) => id);
+  const earlier = `sample_b_${today}_20:00`;
+  expect(await listed(today)).toEqual([doseId, earlier]);
+  await confirmSaved(database, doseId, late);
+  expect(await listed(today)).toEqual([earlier]);
+  expect(await listed(addDays(today, 1))).toEqual([]);
 });

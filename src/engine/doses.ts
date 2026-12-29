@@ -42,11 +42,33 @@ export function planDoses(medicine: Medicine, fromDate: string, toDate: string):
 }
 
 /**
- * For an edited or removed medicine: which planned doses to delete. Past, due and taken doses stay.
- * Set `scheduleFrom` to now on the medicine, then reconcile to create the new ones.
+ * For an edited or removed medicine: which planned doses to delete. Past, due and taken doses stay,
+ * and so does anything before `from`. Then reconcile to create the new ones.
  */
-export function dosesToReplan(medicineId: string, doses: Dose[], now: number): Dose[] {
-  return doses.filter((dose) => dose.medicineId === medicineId && dose.takenAt === null && dose.scheduledAt > now);
+export function dosesToReplan(medicineId: string, doses: Dose[], now: number, from = now): Dose[] {
+  return doses.filter(
+    ({ takenAt, scheduledAt, ...dose }) =>
+      dose.medicineId === medicineId && takenAt === null && scheduledAt > now && scheduledAt >= from,
+  );
+}
+
+/** Demo doses do not count. */
+export function wasTakenToday(medicineId: string, doses: Dose[], now: number) {
+  const today = toDateKey(now);
+  return doses.some(
+    (dose) =>
+      dose.medicineId === medicineId && dose.takenAt !== null && dose.date === today && dose.source !== 'demo',
+  );
+}
+
+/**
+ * When an edit takes effect. New times wait until tomorrow if the medicine was already taken today:
+ * moving a taken 9:00 dose to 10:00 must not ask for it again. A later edit keeps that wait.
+ */
+export function editStartsAt(medicine: Medicine, newTimes: string[], doses: Dose[], now: number) {
+  const timesChanged = [...medicine.times].sort().join() !== [...newTimes].sort().join();
+  if (timesChanged && wasTakenToday(medicine.id, doses, now)) return toEpoch(addDays(toDateKey(now), 1), '00:00');
+  return Math.max(now, medicine.scheduleFrom);
 }
 
 const DEMO_WAIT_MS = 10 * 1000;

@@ -4,6 +4,7 @@ import { MedicineForm } from '@/components/medicine-form/MedicineForm';
 import { Screen } from '@/components/Screen';
 import { SharedWithFamily } from '@/components/SharedWithFamily';
 import { toDateKey } from '@/engine/dates';
+import { wasTakenToday } from '@/engine/doses';
 import { draftOf, emptyDraft } from '@/engine/medicine-draft';
 import { useLanguage } from '@/i18n/language';
 import { useReminders } from '@/services/RemindersProvider';
@@ -12,7 +13,7 @@ import { useReminders } from '@/services/RemindersProvider';
 export default function MedicineScreen() {
   const { t } = useLanguage();
   const { id } = useLocalSearchParams<{ id: string }>();
-  const { medicines, now, access, addMedicine, editMedicine } = useReminders();
+  const { medicines, doses, now, access, addMedicine, editMedicine } = useReminders();
   if (access === null) return null;
 
   const isNew = id === 'new';
@@ -27,6 +28,7 @@ export default function MedicineScreen() {
         initial={medicine ? draftOf(medicine) : emptyDraft(today)}
         today={today}
         canSaveAnytime={!isNew}
+        timesNote={wasTakenToday(id, doses, now) ? t('medicine.timesNote') : undefined}
         onSave={(opened, draft) => (isNew ? addMedicine(draft) : editMedicine(id, opened, draft))}
       />
     </SharedWithFamily>

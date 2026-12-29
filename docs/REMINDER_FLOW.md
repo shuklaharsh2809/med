@@ -89,5 +89,6 @@ Run it on app start, on return to foreground, after any change to medicines, dos
 - Dose at 23:55 escalating after midnight stays on its own date.
 - Medicine added at 15:00 with an 08:00 timing creates no dose for this morning.
 - Editing timings keeps past doses unchanged.
+- Changing times after a dose was taken today creates no new dose today.
 - Never more than 61 pending notifications.
 - Undo restores the exact stock, including when stock was below one dose.

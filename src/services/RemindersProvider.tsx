@@ -35,7 +35,7 @@ type RemindersValue = Reminders & {
 
 const RemindersContext = createContext<RemindersValue | null>(null);
 
-const notLoaded: Reminders = { doses: [], medicines: [], patients: [], now: 0, access: null };
+const notLoaded: Reminders = { doses: [], openAlerts: [], medicines: [], patients: [], now: 0, access: null };
 
 const MAX_WAIT_MS = 60 * 60 * 1000;
 

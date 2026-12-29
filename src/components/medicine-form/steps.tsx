@@ -21,6 +21,8 @@ export type StepProps = {
   /** The message for a problem, or null while there is nothing to show. */
   errorFor: (...problems: DraftProblem[]) => string | null;
   pick: (request: PickRequest) => void;
+  /** Shown with the times, for example when a change starts tomorrow. */
+  timesNote?: string;
 };
 
 const QTY_STEP = 0.5;
@@ -58,7 +60,7 @@ function AboutStep({ draft, update, errorFor }: StepProps) {
   );
 }
 
-function TimesStep({ draft, today, update, errorFor, pick }: StepProps) {
+function TimesStep({ draft, today, update, errorFor, pick, timesNote }: StepProps) {
   const { t } = useLanguage();
   const openPicker = () =>
     pick({
@@ -68,7 +70,7 @@ function TimesStep({ draft, today, update, errorFor, pick }: StepProps) {
       onPick: (picked) => update(({ times }) => ({ times: addTime(times, toTime(picked.getTime())) })),
     });
   return (
-    <Field label={t('medicine.times')} error={errorFor('noTimes', 'sameTime')}>
+    <Field label={t('medicine.times')} help={timesNote} error={errorFor('noTimes', 'sameTime')}>
       {draft.times.map((time, index) => (
         <View key={`${time} ${index}`} style={styles.time}>
           <AppText variant="time">{formatTime(time)}</AppText>

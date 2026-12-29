@@ -7,7 +7,7 @@ import { dirname, extname, isAbsolute, relative, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const MAX_LINES = 300;
-const EXTENSIONS = new Set(['.ts', '.tsx', '.js', '.jsx', '.mjs', '.cjs', '.css', '.json', '.md', '.sql', '.yml', '.yaml']);
+const EXTENSIONS = new Set(['.ts', '.tsx', '.js', '.jsx', '.mjs', '.cjs', '.css', '.json', '.md', '.sql', '.yml', '.yaml', '.kt']);
 const EXEMPT = new Set(['package-lock.json']);
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 

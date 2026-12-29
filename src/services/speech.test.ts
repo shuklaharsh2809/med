@@ -1,5 +1,6 @@
 import * as Speech from 'expo-speech';
 
+import { loadOfflineCheck } from './offline-voices';
 import { findVoice, speak, stopSpeaking } from './speech';
 
 jest.mock('expo-speech', () => ({
@@ -8,14 +9,21 @@ jest.mock('expo-speech', () => ({
   stop: jest.fn(async () => {}),
 }));
 
+jest.mock('./offline-voices', () => ({ loadOfflineCheck: jest.fn() }));
+
 const mocked = jest.mocked(Speech);
+const onlyOffline = (...names: string[]) =>
+  jest.mocked(loadOfflineCheck).mockResolvedValue((name) => names.includes(name));
 const phoneHas = (...identifiers: string[]) =>
   mocked.getAvailableVoicesAsync.mockResolvedValue(
     identifiers.map((identifier) => ({ identifier, language: identifier.slice(0, 5) })) as Speech.Voice[],
   );
 const chosen = async (language: 'hi' | 'en') => (await findVoice(language))?.identifier;
 
-beforeEach(() => jest.clearAllMocks());
+beforeEach(() => {
+  jest.clearAllMocks();
+  jest.mocked(loadOfflineCheck).mockResolvedValue(() => true);
+});
 
 test('prefers an Indian voice, then any voice of the language', async () => {
   phoneHas('en-US-local', 'en_IN-local', 'hi-IN-local');
@@ -25,10 +33,23 @@ test('prefers an Indian voice, then any voice of the language', async () => {
 });
 
 test('never uses a voice that could send the medicine name over the internet', async () => {
-  phoneHas('hi-IN-language', 'hi-IN-network', 'hi-IN-x-local');
-  expect(await chosen('hi')).toBe('hi-IN-x-local');
-  phoneHas('hi-IN-language', 'hi-IN-network');
-  expect(await chosen('hi')).toBeUndefined();
+  phoneHas('hi-IN-language', 'hi-IN-a-local', 'hi-IN-b-local', 'hi-IN-network');
+  onlyOffline('hi-IN-language', 'hi-IN-b-local');
+  expect(await chosen('hi')).toBe('hi-IN-b-local');
+  onlyOffline('hi-IN-language');
+  await speak('नमस्ते', 'hi');
+  expect(mocked.speak).not.toHaveBeenCalled();
+});
+
+test('stays silent when it cannot tell which voices are on the phone', async () => {
+  jest.useFakeTimers();
+  phoneHas('hi-IN-a-local');
+  jest.mocked(loadOfflineCheck).mockRejectedValue(new Error('unknown'));
+  const failed = expect(speak('नमस्ते', 'hi')).rejects.toThrow('unknown');
+  await jest.advanceTimersByTimeAsync(10_000);
+  await failed;
+  expect(mocked.speak).not.toHaveBeenCalled();
+  jest.useRealTimers();
 });
 
 test('picks the same voice whatever order the phone lists them in', async () => {

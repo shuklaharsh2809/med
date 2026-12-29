@@ -67,7 +67,7 @@ Run it on app start, on return to foreground, after any change to medicines, dos
 - `expo-speech` with an Indian voice (`hi-IN` or `en-IN`) if the phone has one, rate about 0.85. Always pass the exact `voice` with a bare `language` (`hi`). On Android, `language: 'hi-IN'` is silently ignored and Hindi is read by an English voice.
 - Do not wait only for `onDone` or `onStopped`: Android does not always send them. `src/services/speech.ts` handles this.
 - Call `Speech.stop()` before starting a new reminder and on confirm.
-- Use only voices stored on the phone. On Android, skip names ending in `-network` or `-language`: they can send the medicine name to Google, and fail without internet. Known gap: if the phone has not downloaded its Hindi voice, a `-local` name goes online too, and Expo does not report this. Task 1.4 closes it.
+- Use only voices stored on the phone; others send the medicine name to Google and fail without internet. On Android, `modules/offline-voices` says which are downloaded, because Expo does not. If that check fails, play only the chime. Also skip names ending in `-language`: they pick another voice themselves.
 - On Android, `getAvailableVoicesAsync()` fails until the voice engine has started. Retry for a few seconds, and stay silent if the dose was answered meanwhile.
 - Use `getAvailableVoicesAsync()` to check for a Hindi voice. If there is none, still show the Hindi text and play the sound, and explain in Settings how to install a voice. Never read Hindi text with an English voice.
 - On an iPhone in silent mode, speech makes no sound. Mention this next to the voice setting.

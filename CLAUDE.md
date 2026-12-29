@@ -43,6 +43,7 @@ src/components/   Shared UI
 src/i18n/         en.ts, hi.ts
 src/theme/        Colours, sizes
 src/__tests__/    Tests for screens and components
+modules/          Our own native code; rebuild the app after changing it
 scripts/          Project checks
 ```
 Put engine and data tests beside the code they test. Import with `@/`, for example `@/engine/status`.

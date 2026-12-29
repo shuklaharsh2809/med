@@ -1,0 +1,16 @@
+-- Merging decision tree log ---
+manifest
+ADDED from /Users/harshshukla/Desktop/HarshProjects/med/modules/offline-voices/android/build/intermediates/tmp/ProcessLibraryManifest/debug/tempAndroidManifest7066083024674077217.xml:2:13-83
+INJECTED from /Users/harshshukla/Desktop/HarshProjects/med/modules/offline-voices/android/build/intermediates/tmp/ProcessLibraryManifest/debug/tempAndroidManifest7066083024674077217.xml:2:13-83
+	package
+		INJECTED from /Users/harshshukla/Desktop/HarshProjects/med/modules/offline-voices/android/build/intermediates/tmp/ProcessLibraryManifest/debug/tempAndroidManifest7066083024674077217.xml
+	xmlns:android
+		ADDED from /Users/harshshukla/Desktop/HarshProjects/med/modules/offline-voices/android/build/intermediates/tmp/ProcessLibraryManifest/debug/tempAndroidManifest7066083024674077217.xml:2:23-81
+uses-sdk
+INJECTED from /Users/harshshukla/Desktop/HarshProjects/med/modules/offline-voices/android/build/intermediates/tmp/ProcessLibraryManifest/debug/tempAndroidManifest7066083024674077217.xml reason: use-sdk injection requested
+INJECTED from /Users/harshshukla/Desktop/HarshProjects/med/modules/offline-voices/android/build/intermediates/tmp/ProcessLibraryManifest/debug/tempAndroidManifest7066083024674077217.xml
+INJECTED from /Users/harshshukla/Desktop/HarshProjects/med/modules/offline-voices/android/build/intermediates/tmp/ProcessLibraryManifest/debug/tempAndroidManifest7066083024674077217.xml
+	android:targetSdkVersion
+		INJECTED from /Users/harshshukla/Desktop/HarshProjects/med/modules/offline-voices/android/build/intermediates/tmp/ProcessLibraryManifest/debug/tempAndroidManifest7066083024674077217.xml
+	android:minSdkVersion
+		INJECTED from /Users/harshshukla/Desktop/HarshProjects/med/modules/offline-voices/android/build/intermediates/tmp/ProcessLibraryManifest/debug/tempAndroidManifest7066083024674077217.xml

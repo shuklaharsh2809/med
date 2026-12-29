@@ -2,6 +2,8 @@ import * as Speech from 'expo-speech';
 
 import type { Language } from '@/i18n/translate';
 
+import { loadOfflineCheck } from './offline-voices';
+
 const preferred: Record<Language, string> = { hi: 'hi-IN', en: 'en-IN' };
 const RATE = 0.85;
 const LONGEST_MS = 20_000;
@@ -11,10 +13,11 @@ const VOICE_RETRY_MS = 500;
 const normalise = (code: string) => code.replace('_', '-').toLowerCase();
 
 /** Android refuses to list voices until its voice engine has started, which can take a few seconds. */
-async function availableVoices() {
+async function offlineVoices() {
   for (let tries = 1; ; tries += 1) {
     try {
-      return await Speech.getAvailableVoicesAsync();
+      const isOffline = await loadOfflineCheck();
+      return (await Speech.getAvailableVoicesAsync()).filter(({ identifier }) => isOffline(identifier));
     } catch (error) {
       if (tries === VOICE_TRIES) throw error;
       await new Promise((resolve) => setTimeout(resolve, VOICE_RETRY_MS));
@@ -22,16 +25,12 @@ async function availableVoices() {
   }
 }
 
-/**
- * Google's voices for Android. "-network" speaks through the internet, and "-language" may choose to.
- * Both would send the medicine name off the phone, and fail without a connection.
- * Not yet covered: a "-local" voice the phone has not downloaded also goes online (task 1.4).
- */
-const mayGoOnline = (voice: Speech.Voice) => /-(network|language)$/.test(voice.identifier);
+/** Google's "-language" voices pick another voice themselves, and it can be one that uses the internet. */
+const mayGoOnline = (voice: Speech.Voice) => voice.identifier.endsWith('-language');
 
-/** The phone's own voice for this language, or null when it has none. */
+/** A voice for this language that is stored on the phone, or null when there is none. */
 export async function findVoice(language: Language): Promise<Speech.Voice | null> {
-  const voices = (await availableVoices()).filter(
+  const voices = (await offlineVoices()).filter(
     (voice) => normalise(voice.language).split('-')[0] === language && !mayGoOnline(voice),
   );
   const score = (voice: Speech.Voice) => (normalise(voice.language) === normalise(preferred[language]) ? 1 : 0);

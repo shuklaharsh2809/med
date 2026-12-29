@@ -28,8 +28,10 @@ Work in order, one task at a time. A task is ticked only when its check passes. 
   *Not tested: a phone without a Hindi voice, screen readers, real phones.*
   *Check: Hindi and English both speak; sound plays only once.*
 
-- [ ] **1.4 Keep the voice on the phone (Android).** Detect Hindi and English voices that are not downloaded, and never use them. Expo does not report this, so it needs a small native module.
-  *Found 29 Dec 2026 on the emulator: with no Hindi voice downloaded, Google's engine tried to speak "Medicine C" through its server and failed. This breaks safety rule 7.*
+- [x] **1.4 Keep the voice on the phone (Android).** A small native module, `modules/offline-voices`, reports which voices are downloaded. No other voice is used.
+  *Tested 29 Dec 2026 on the emulator, through logs and not by ear. With no Hindi voice downloaded, only the chime plays and nothing is sent. After downloading it, Hindi uses the phone's own voice, online and in airplane mode. English does too (online).*
+  *Not tested: real phones, and voice engines other than Google's, such as Samsung's.*
+  *Telling the user how to download a voice is part of Settings (3.2).*
   *Check: with no downloaded Hindi voice, the chime plays and the log shows no server voice; after downloading it, Hindi speaks in airplane mode.*
 
 ## Phase 2: Four main screens

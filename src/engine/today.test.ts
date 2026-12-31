@@ -11,6 +11,13 @@ test('due doses come first, then time order', () => {
   expect(times(dosesForToday(doses, at('13:05')))).toEqual(['13:00', '08:00', '20:00']);
 });
 
+test('unconfirmed doses come after due ones and before the rest', () => {
+  const taken = makeDose({ takenAt: at('07:00') }, '07:00');
+  const doses = [taken, ...['08:00', '13:00', '20:00'].map((time) => makeDose({}, time))];
+  expect(times(dosesForToday(doses, at('13:05')))).toEqual(['13:00', '08:00', '07:00', '20:00']);
+  expect(times(dosesForToday(doses, at('13:30')))).toEqual(['08:00', '13:00', '07:00', '20:00']);
+});
+
 test('after midnight, last night shows only what still needs an answer', () => {
   const tomorrow = addDays(today, 1);
   const late = makeDose({}, '23:55');

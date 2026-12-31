@@ -44,6 +44,14 @@ const styles = StyleSheet.create({
     borderTopWidth: 1,
     borderTopColor: colors.teal,
   },
-  message: { flexGrow: 1, flexShrink: 1, flexDirection: 'row', alignItems: 'center', gap: spacing.small },
+  // At very large text the button moves below, instead of squeezing the medicine name.
+  message: {
+    minWidth: '60%',
+    flexGrow: 1,
+    flexShrink: 1,
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: spacing.small,
+  },
   text: { flexShrink: 1 },
 });

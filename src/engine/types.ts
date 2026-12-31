@@ -57,3 +57,10 @@ export type RefillRequest = {
   requestedAt: number;
   status: 'requested' | 'closed';
 };
+
+export type Prescription = {
+  id: string;
+  patientId: string;
+  fileUri: string; // the file's name only, because the folder can move after an app update
+  addedAt: number;
+};

@@ -17,6 +17,15 @@ const symbols = {
   remove: { ios: 'minus.circle.fill', android: 'do_not_disturb_on' },
   edit: { ios: 'pencil', android: 'edit' },
   calendar: { ios: 'calendar', android: 'calendar_month' },
+  back: { ios: 'chevron.left', android: 'arrow_back' },
+  camera: { ios: 'camera.fill', android: 'photo_camera' },
+  photo: { ios: 'photo.fill', android: 'photo_library' },
+  prescription: { ios: 'doc.text.fill', android: 'description' },
+  history: { ios: 'clock.arrow.circlepath', android: 'history' },
+  plans: { ios: 'star.fill', android: 'star' },
+  settings: { ios: 'gearshape.fill', android: 'settings' },
+  voice: { ios: 'speaker.wave.2.fill', android: 'volume_up' },
+  delete: { ios: 'trash.fill', android: 'delete' },
   info: { ios: 'info.circle.fill', android: 'info' },
 } satisfies Record<string, SymbolViewProps['name']>;
 

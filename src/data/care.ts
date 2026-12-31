@@ -9,7 +9,7 @@ import { addAlert, getAlertForDose, setAlertResolved } from './alerts';
 import type { Database, Writer } from './database';
 import { addDose, getDose, listDosesToReconcile, updateDose } from './doses';
 import { getStock, listMedicines, setStock } from './medicines';
-import { listPatients } from './patients';
+import { listPatients, setFamilyPermission } from './patients';
 import { loadValue, saveValue } from './settings';
 
 /** Use inside a larger write. Otherwise call `reconcileSaved`. */
@@ -69,5 +69,13 @@ export function addDemoDose(database: Database, now: number) {
     const medicine = pickDemoMedicine(await listMedicines(writer), toDateKey(now));
     if (medicine) await addDose(writer, createDemoDose(medicine, String(now), now));
     return medicine !== null;
+  });
+}
+
+/** Doses already past are settled under the old choice, so turning sharing on never adds alerts for them. */
+export function shareSaved(database: Database, allowed: boolean, now: number) {
+  return database.write(async (writer) => {
+    await reconcileWith(writer, now);
+    for (const { id } of await listPatients(writer)) await setFamilyPermission(writer, id, allowed);
   });
 }

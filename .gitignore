@@ -4,6 +4,7 @@ dist/
 web-build/
 /ios/
 /android/
+/modules/*/android/build/
 *.log
 .DS_Store
 .env

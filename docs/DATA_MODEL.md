@@ -72,7 +72,11 @@ type Settings = {
 
 The settings table also holds `firstLaunchDone`. Sample data loads by itself only while this is absent, so "Delete my data" must keep it.
 
-Store file names relative to the document directory and join them when reading. The absolute path can change after an iPhone app update.
+`Prescription.fileUri` holds only the file name. Photos are in `prescriptions/` in the document directory; `src/services/photos.ts` joins the two when reading, because the absolute path can change after an iPhone app update.
+
+"Delete my data" is `src/data/delete-data.ts` for the database, then the photos, then the settings on screen. The next refresh cancels every notification. A new table must be added to its list; a test fails if any row is left.
+
+An iPhone may include the app's data in the user's own iCloud backup. Expo has no setting to leave it out.
 
 ## Creating dose rows
 - On reconcile (see REMINDER_FLOW.md), create missing rows from the last reconciled date through today + 7 days. The deterministic ID makes this safe to repeat.

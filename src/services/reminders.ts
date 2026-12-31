@@ -44,7 +44,9 @@ export function refreshReminders(database: Database, language: Language): Promis
 
     await prepareNotifications(language);
     const access = await getReminderAccess();
-    if (access.notifications) await syncNotifications(planNotifications(doses, now), language, access.onTime);
+    // Without permission nothing is planned, which also clears any reminder left from before.
+    const planned = access.notifications ? planNotifications(doses, now) : [];
+    await syncNotifications(planned, language, access.onTime);
     const waiting = doses.filter((dose) => ['due', 'notConfirmed'].includes(getStatus(dose, now)));
     await dismissAnswered(new Set(waiting.map((dose) => dose.id)));
     return { doses, openAlerts, medicines, refillRequests, patients, now, access };

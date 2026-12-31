@@ -19,6 +19,7 @@
       "package": "com.medalert.demo",
       "allowBackup": false,
       "permissions": ["android.permission.SCHEDULE_EXACT_ALARM"],
+      "blockedPermissions": ["android.permission.SYSTEM_ALERT_WINDOW"],
       "adaptiveIcon": {
         "backgroundColor": "#E8F3F1",
         "foregroundImage": "./assets/images/android-icon-foreground.png",
@@ -39,7 +40,7 @@
       "expo-font",
       ["expo-status-bar", { "style": "dark" }],
       "expo-sqlite",
-      "expo-audio",
+      ["expo-audio", { "microphonePermission": false, "recordAudioAndroid": false, "enableBackgroundPlayback": false }],
       [
         "expo-notifications",
         {
@@ -47,6 +48,14 @@
           "color": "#0B4F5C",
           "sounds": ["./assets/sounds/reminder_chime.wav"],
           "enableRemoteNotifications": false
+        }
+      ],
+      [
+        "expo-image-picker",
+        {
+          "cameraPermission": "MedAlert uses the camera to take a photo of a prescription. The photo stays on this phone.",
+          "photosPermission": "MedAlert opens your photos so you can choose a prescription. The photo stays on this phone.",
+          "microphonePermission": false
         }
       ],
       "@react-native-community/datetimepicker"

@@ -1,19 +1,30 @@
+import { router } from 'expo-router';
+
+import { Button } from '@/components/Button';
 import { Notice } from '@/components/Notice';
 import { OptionButtons } from '@/components/OptionButtons';
 import { Screen } from '@/components/Screen';
 import { useSettings } from '@/data/settings-context';
 import { useLanguage } from '@/i18n/language';
 import { useSwitchRole } from '@/services/useSwitchRole';
-import { useTextSize } from '@/theme/text-size';
+
+const links = [
+  { href: '/prescriptions', text: 'prescriptions.title', icon: 'prescription' },
+  { href: '/history', text: 'history.title', icon: 'history' },
+  { href: '/plans', text: 'plans.title', icon: 'plans' },
+  { href: '/settings', text: 'settings.title', icon: 'settings' },
+] as const;
 
 export default function More() {
-  const { t, language, setLanguage } = useLanguage();
-  const { textSize, setTextSize } = useTextSize();
+  const { t } = useLanguage();
   const { settings, updateSettings } = useSettings();
   const switchRole = useSwitchRole();
 
   return (
     <Screen title={t('tab.more')}>
+      {links.map(({ href, text, icon }) => (
+        <Button key={href} label={t(text)} icon={icon} kind="secondary" onPress={() => router.navigate(href)} />
+      ))}
       <OptionButtons
         title={t('role.title')}
         value={settings.role}
@@ -30,26 +41,6 @@ export default function More() {
         options={[
           { value: 'on', label: t('common.on') },
           { value: 'off', label: t('common.off') },
-        ]}
-      />
-      {/* Language and text size move to Settings in task 3.2. */}
-      <OptionButtons
-        title={t('settings.language')}
-        value={language}
-        onChange={setLanguage}
-        options={[
-          { value: 'hi', label: t('language.hi') },
-          { value: 'en', label: t('language.en') },
-        ]}
-      />
-      <OptionButtons
-        title={t('settings.textSize')}
-        value={textSize}
-        onChange={setTextSize}
-        options={[
-          { value: 'normal', label: t('textSize.normal') },
-          { value: 'large', label: t('textSize.large') },
-          { value: 'xlarge', label: t('textSize.xlarge') },
         ]}
       />
       <Notice text={t('safety.note')} />

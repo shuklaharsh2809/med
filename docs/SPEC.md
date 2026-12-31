@@ -35,12 +35,13 @@ More contains Prescriptions, History, Plans, Settings, Switch role, Demo mode an
 ### 1. Welcome
 - App name, tagline, language choice (हिन्दी / English), then role choice (Patient / Family member).
 - After role choice, explain in one sentence why notifications are needed, then ask for permission.
-- First launch loads the sample data. After "Delete my data", Welcome offers "Load sample data" and "Start empty".
+- First launch loads the sample data. After "Delete my data", Welcome offers "Load sample data" and "Start empty". Starting empty makes a patient with no name (shown as "Patient") and sharing turned off.
 - Shown only until setup is complete.
 
 ### 2. Today
 - Today's doses in time order. Each card: time, medicine name, dose as written, before/after food, status as icon + word.
 - The due dose is shown first, larger, with **Mark as taken** and **Remind me later**.
+- Doses that are Not confirmed come next, above taken and upcoming ones, so the patient does not have to search for them.
 - An upcoming dose can be confirmed from 30 minutes before its time. Before that, no confirm button is shown.
 - A "Not confirmed" dose shows the missed-dose safety text and an "I have taken it" button.
 - After confirming, show **Undo** for 10 seconds.
@@ -54,7 +55,7 @@ More contains Prescriptions, History, Plans, Settings, Switch role, Demo mode an
 - Use steppers and native date/time pickers rather than typing where possible. Split the form into short steps. An existing medicine can be saved from any step.
 
 ### 4. Prescriptions
-- Take a photo or choose one, view full screen, delete with confirmation.
+- Take a photo or choose one, view full screen, delete with confirmation. Family can do the same while sharing is on.
 - Photos stay on the phone. The app never reads or interprets them.
 
 ### 5. Family Care
@@ -70,15 +71,15 @@ More contains Prescriptions, History, Plans, Settings, Switch role, Demo mode an
 - Always show the licensed-pharmacy note.
 
 ### 7. History
-- Doses by day with status, last 30 days.
-- Weekly chart: confirmed out of total for each of the last 7 days, with numbers printed on the bars. Do not rely on colour.
+- Doses by day with status, last 30 days. The first 7 days are shown, then a "Show older days" button.
+- Weekly chart: confirmed out of total for each of the last 7 days, with the numbers printed beside each bar. Do not rely on colour. Demo doses, and doses not yet due or still waiting for an answer, are not counted.
 
 ### 8. Plans
 - Basic (Free), Premium (₹99/month), Family Care (₹199/month). Display only, with a "No payment is taken in this demo" line. No plan locks any feature.
 
 ### 9. Settings
 - Language, voice on/off, text size (Normal, Large, Extra large), family permission on/off, delete my data.
-- Notification status, and on Android the exact alarm status, each with a button to open phone settings.
+- Notification status with a button to open phone settings, and on Android the exact alarm status, with a button only while alarms are not allowed.
 - "Test voice" button, with a message if no Hindi voice is installed.
 - Delete my data: confirm once; then clear the database, photos, scheduled notifications and settings, and return to Welcome.
 

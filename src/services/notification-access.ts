@@ -26,3 +26,5 @@ export async function askForNotifications() {
 export async function askForOnTimeAlarms() {
   await Notifications.requestExactAlarmPermissionsAsync();
 }
+
+export const openPhoneSettings = () => Linking.openSettings();

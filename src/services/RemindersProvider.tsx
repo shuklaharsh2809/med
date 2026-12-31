@@ -2,9 +2,12 @@ import { clearLastNotificationResponse, useLastNotificationResponse } from 'expo
 import { createContext, use, useCallback, useEffect, useState, type ReactNode } from 'react';
 import { Alert, AppState } from 'react-native';
 
-import { addDemoDose, confirmSaved, snoozeSaved, undoSaved } from '@/data/care';
+import { addDemoDose, confirmSaved, shareSaved, snoozeSaved, undoSaved } from '@/data/care';
+import { deleteSavedData } from '@/data/delete-data';
 import { addSaved, editSaved, removeSaved } from '@/data/medicine-changes';
+import { addEmptyPatient } from '@/data/patients';
 import { receiveStock, requestRefill } from '@/data/refills';
+import { addSampleData } from '@/data/sample-data';
 import { useSettings } from '@/data/settings-context';
 import { useDatabase } from '@/data/StorageProvider';
 import { undoEndsAt } from '@/engine/actions';
@@ -14,6 +17,7 @@ import { translate } from '@/i18n/translate';
 
 import { askForNotifications, askForOnTimeAlarms } from './notification-access';
 import { notificationActions } from './notifications';
+import { deleteAllPhotos } from './photos';
 import { refreshReminders, type Reminders } from './reminders';
 import { useSwitchRole } from './useSwitchRole';
 
@@ -34,6 +38,12 @@ type RemindersValue = Reminders & {
   removeMedicine: (id: string) => Saved;
   requestRefill: (medicineId: string) => Saved;
   receiveStock: (medicineId: string, received: number) => Saved;
+  /** Whether family may see medicines and alerts. */
+  share: (allowed: boolean) => Saved;
+  /** Removes everything and stops all reminders. The settings on screen are not reset here. */
+  deleteData: () => Saved;
+  /** For the first screen after everything was deleted. */
+  startWith: (data: 'sample' | 'empty') => Saved;
 };
 
 const RemindersContext = createContext<RemindersValue | null>(null);
@@ -137,6 +147,16 @@ export function RemindersProvider({ children }: { children: ReactNode }) {
     removeMedicine: (id) => change(() => removeSaved(database, id, Date.now())),
     requestRefill: (medicineId) => change(() => requestRefill(database, medicineId, Date.now())),
     receiveStock: (medicineId, received) => change(() => receiveStock(database, medicineId, received)),
+    share: (allowed) => change(() => shareSaved(database, allowed, Date.now())),
+    deleteData: () =>
+      change(async () => {
+        await deleteSavedData(database);
+        deleteAllPhotos();
+      }),
+    startWith: (data) =>
+      change(() =>
+        database.write((writer) => (data === 'sample' ? addSampleData(writer, Date.now()) : addEmptyPatient(writer))),
+      ),
   };
   return <RemindersContext value={value}>{children}</RemindersContext>;
 }

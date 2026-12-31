@@ -51,20 +51,39 @@ Work in order, one task at a time. A task is ticked only when its check passes. 
 - [x] **2.4 Refill**, including Update stock.
   *Tested 29 Dec 2026. Emulator (English, and Hindi at largest text) and simulator (English, normal text): a request leaves the stock unchanged; Update stock adds the amount, closes the request, and is still there after a restart. On the emulator only: the low-stock warning clears, an empty amount shows a message, and the sharing-off message hides the medicines from the family.*
   *Sharing was turned off in the saved test data, because its switch comes with Settings (3.2). Not tested: real phones, screen readers.*
-- [ ] **2.5 Check the main flow** (below) before going further. Fix everything found.
+- [x] **2.5 Check the main flow** (below) before going further. Fix everything found.
+  *Tested 29 and 31 Dec 2026 on the Android emulator, in English, and in Hindi at the largest text. Deleting was checked in Hindi only, and the refill step in English during 2.4.*
+  *Fixed: unconfirmed doses were hidden at the bottom of Today. They now come right after due ones.*
+  *Also seen: with the app closed for two days, every dose had one row and one alert, at the right time.*
+  *Not tested: iPhone, because its simulator cannot be muted and reminders speak aloud.*
 
 ## Phase 3: Remaining screens
-- [ ] **3.1 Welcome** and permission explanation.
-- [ ] **3.2 Settings**, including delete my data.
-- [ ] **3.3 Prescriptions.**
-- [ ] **3.4 History** and weekly chart.
-- [ ] **3.5 Plans** and the More screen.
+- [x] **3.1 Welcome** and permission explanation.
+  *Tested 31 Dec 2026: a fresh install on the emulator, including the phone's own permission question, "Load sample data" and "Start empty". On the simulator: Hindi, and "Not now".*
+- [x] **3.2 Settings**, including delete my data.
+  *Tested 31 Dec 2026 on the emulator: every setting, a phone with no Hindi voice, sharing off, and delete. After deleting, no rows, photos or alarms were left.*
+  *Not tested by ear: the voice from "Test voice".*
+- [x] **3.3 Prescriptions.**
+  *Tested 31 Dec 2026 on the emulator: camera, refusing the camera, choosing, viewing and deleting a photo; the file is removed too.*
+  *Not tested: Android closing the app while the camera is open.*
+- [x] **3.4 History** and weekly chart.
+  *Tested 31 Dec 2026 on the emulator and simulator, in Hindi. "Show older days" by automated test only.*
+- [x] **3.5 Plans** and the More screen.
+  *Tested 31 Dec 2026 on the emulator in Hindi at the largest text.*
 
 ## Phase 4: Finish
 - [ ] **4.1 Accessibility pass:** largest text, screen reader, contrast, touch sizes, both languages.
-- [ ] **4.2 Safety pass:** compare every screen, notification and spoken line with the safety rules and the words not to use.
+  *Tested 31 Dec 2026 on the emulator with the largest app text and a 2.0x phone font: every control has a label and is at least 48 dp, and no layout breaks. Contrast limits are in DESIGN.md.*
+  *Left: use the app with TalkBack and VoiceOver on real phones.*
+- [x] **4.2 Safety pass:** compare every screen, notification and spoken line with the safety rules and the words not to use.
+  *Done 31 Dec 2026: text reviewed, an automated test blocks the words not to use, the app makes no network calls, and logs hold no health data.*
 - [ ] **4.3 Full flow on both platforms**, on real phones where available.
+  *Tested 31 Dec 2026 with the installable app on the emulator: Welcome, demo mode, reminders after a phone restart, "Remind me later" on the notification, photos and delete. The main flow result is under 2.5.*
+  *On the simulator: Welcome, Today, History, Settings, choosing and viewing a photo, and delete.*
+  *Left: reminders on iPhone in this version (the simulator cannot be muted), and everything on real phones.*
 - [ ] **4.4 README** with setup steps, and an installable Android APK. Decide how to share the iPhone version with the project owner.
+  *Done 31 Dec 2026: README and a 51 MB APK that installs and runs on the emulator.*
+  *Left: the project owner decides how to share the iPhone version. The README gives the steps with Xcode.*
 
 ## Main flow test
 

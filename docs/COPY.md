@@ -88,7 +88,6 @@
 | `role.switchToPatient` | Switch to patient | मरीज़ वाला हिस्सा खोलें |
 | `settings.language` | Language | भाषा |
 | `settings.textSize` | Text size | अक्षरों का आकार |
-| `screen.notReady` | This screen is not ready yet. | यह स्क्रीन अभी तैयार नहीं है। |
 | `medicine.editTitle` | Edit medicine | दवा की जानकारी बदलें |
 | `medicine.empty` | No medicines added yet | अभी कोई दवा नहीं जोड़ी गई है |
 | `medicine.edit` | Edit | बदलें |
@@ -144,6 +143,59 @@
 | `stock.days` | About {days} days left | लगभग {days} दिन की बची है |
 | `refill.received` | How much did you receive? | कितनी दवा मिली? |
 | `refill.receivedHelp` | This is added to what you already have. If the new pack has a different expiry date, change it in Medicines. | यह आपके पास बची दवा में जुड़ जाएगी। अगर नए पैकेट की एक्सपायरी तारीख़ अलग है, तो उसे दवाइयाँ में बदलें। |
+| `welcome.data` | How would you like to start? | आप कैसे शुरू करना चाहेंगे? |
+| `welcome.loadSample` | Load sample data | सैंपल डेटा डालें |
+| `welcome.startEmpty` | Start empty | खाली से शुरू करें |
+| `welcome.whyReminders` | MedAlert needs your permission to remind you when it is time for your medicine. | दवा का समय होने पर याद दिलाने के लिए MedAlert को आपकी अनुमति चाहिए। |
+| `welcome.start` | Open MedAlert | MedAlert खोलें |
+| `settings.title` | Settings | सेटिंग |
+| `settings.voice` | Voice reminders | बोलकर याद दिलाना |
+| `settings.testVoice` | Test voice | आवाज़ सुनकर देखें |
+| `settings.testSpoken` | This is the voice MedAlert will use. | MedAlert इसी आवाज़ में याद दिलाएगा। |
+| `settings.silentNote` | If the iPhone is in silent mode, the voice is not heard. | iPhone साइलेंट मोड में हो, तो आवाज़ सुनाई नहीं देगी। |
+| `settings.noEnglishVoice` | This phone has no English voice installed. | इस फ़ोन में अंग्रेज़ी आवाज़ मौजूद नहीं है। |
+| `settings.addVoiceAndroid` | To add it, open the phone's Settings, search for "text-to-speech", and install the voice for your language. Until then, only the sound will play. | इसे जोड़ने के लिए फ़ोन की सेटिंग में "text-to-speech" खोजें और अपनी भाषा की आवाज़ इंस्टॉल करें। तब तक सिर्फ़ घंटी बजेगी। |
+| `settings.addVoiceIphone` | To add it, open the phone's Settings, search for "Voices", and download the voice for your language. Until then, only the sound will play. | इसे जोड़ने के लिए फ़ोन की सेटिंग में "Voices" खोजें और अपनी भाषा की आवाज़ डाउनलोड करें। तब तक सिर्फ़ घंटी बजेगी। |
+| `settings.voiceFailed` | The voice could not be played. Please try again. | आवाज़ नहीं चल पाई। कृपया फिर से कोशिश करें। |
+| `settings.sharing` | Share with family | परिवार के साथ साझा करें |
+| `settings.sharingHelp` | When this is on, your family can see your medicines, and an alert if a dose is not confirmed. | यह चालू होने पर परिवार आपकी दवाइयाँ देख सकता है, और किसी खुराक की पुष्टि न होने पर उन्हें अलर्ट दिखता है। |
+| `settings.reminders` | Reminders on this phone | इस फ़ोन पर रिमाइंडर |
+| `settings.remindersOn` | Reminders are allowed. | रिमाइंडर की अनुमति है। |
+| `settings.onTime` | Alarms are allowed, so reminders can come on time. | अलार्म की अनुमति है, इसलिए रिमाइंडर समय पर आ सकते हैं। |
+| `settings.openPhone` | Open phone settings | फ़ोन की सेटिंग खोलें |
+| `settings.deleteTitle` | Delete all your data? | आपका सारा डेटा मिटाना है? |
+| `settings.deleteBody` | All medicines, doses, history, photos and settings will be removed from this phone. This cannot be undone. | सभी दवाइयाँ, खुराकें, इतिहास, फ़ोटो और सेटिंग इस फ़ोन से हट जाएँगी। यह वापस नहीं हो सकता। |
+| `prescriptions.title` | Prescriptions | डॉक्टर के पर्चे |
+| `prescriptions.empty` | No prescriptions added yet | अभी कोई पर्चा नहीं जोड़ा गया है |
+| `prescriptions.camera` | Take a photo | फ़ोटो खींचें |
+| `prescriptions.choose` | Choose a photo | फ़ोटो चुनें |
+| `prescriptions.added` | Added on {date} | {date} को जोड़ा गया |
+| `prescriptions.open` | Open | खोलें |
+| `prescriptions.photo` | Photo of a prescription, added on {date} | पर्चे की फ़ोटो, {date} को जोड़ी गई |
+| `prescriptions.delete` | Delete photo | फ़ोटो मिटाएँ |
+| `prescriptions.deleteTitle` | Delete this photo? | यह फ़ोटो मिटानी है? |
+| `prescriptions.deleteBody` | It will be removed from MedAlert. This cannot be undone. | यह MedAlert से हट जाएगी। यह वापस नहीं हो सकता। |
+| `prescriptions.private` | Photos stay on this phone. MedAlert does not read them. | फ़ोटो इसी फ़ोन में रहती हैं। MedAlert इन्हें नहीं पढ़ता। |
+| `prescriptions.cameraOff` | MedAlert is not allowed to use the camera. | MedAlert को कैमरे की अनुमति नहीं है। |
+| `prescriptions.failed` | The photo could not be added. Please try again. | फ़ोटो नहीं जुड़ पाई। कृपया फिर से कोशिश करें। |
+| `prescriptions.notShown` | This photo could not be opened. | यह फ़ोटो नहीं खुल पाई। |
+| `history.title` | History | इतिहास |
+| `history.week` | Confirmed doses, last 7 days | पिछले 7 दिन में पुष्टि हुई खुराकें |
+| `history.count` | {confirmed} of {total} | {total} में से {confirmed} |
+| `history.noDoses` | No doses | कोई खुराक नहीं |
+| `history.empty` | No past doses yet | अभी कोई पुरानी खुराक नहीं है |
+| `history.older` | Show older days | और पुराने दिन दिखाएँ |
+| `history.failed` | History could not be opened. Please try again. | इतिहास नहीं खुल पाया। कृपया फिर से कोशिश करें। |
+| `plans.title` | Plans | प्लान |
+| `plans.basic` | Basic | बेसिक |
+| `plans.premium` | Premium | प्रीमियम |
+| `plans.familyCare` | Family Care | फ़ैमिली केयर |
+| `plans.free` | Free | मुफ़्त |
+| `plans.perMonth` | ₹{price}/month | ₹{price}/महीना |
+| `plans.basicAbout` | Medicine reminders and stock count | दवा के रिमाइंडर और बची दवा की गिनती |
+| `plans.premiumAbout` | Basic, with voice reminders, prescriptions and refill requests | बेसिक के साथ बोलकर याद दिलाना, पर्चे और रिफ़िल |
+| `plans.familyCareAbout` | Premium, with alerts for the family | प्रीमियम के साथ परिवार के लिए अलर्ट |
+| `plans.allOpen` | Everything in the app is open to use, whichever plan you like. | ऐप की हर सुविधा खुली है, चाहे कोई भी प्लान हो। |
 | `plans.noPayment` | No payment is taken in this demo. | इस डेमो में कोई भुगतान नहीं लिया जाता। |
 
 ## Spoken reminders
